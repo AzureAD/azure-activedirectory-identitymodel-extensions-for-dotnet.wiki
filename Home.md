@@ -18,4 +18,8 @@ NuGet package | Description
 
 ### Samples
 
+Sample | Illustrates | Description 
+------ | -------- | -----------
+[active-directory-dotnet-webapi-manual-jwt-validation](http://github.com/azure-samples/https://GitHub/azure-samples/active-directory-dotnet-native-desktop) | System.IdentityModel.Tokens.Jwt | A .NET 4.5 WPF application that authenticates a user and calls web API using Azure AD and OAuth 2.0 access tokens. The Web API manually processes the JWT access token using the JSON Web Token Handler. ![](https://github.com/Azure-Samples/active-directory-dotnet-webapi-manual-jwt-validation/blob/master/ReadmeFiles/Topology.png)
+
 ### FAQ
