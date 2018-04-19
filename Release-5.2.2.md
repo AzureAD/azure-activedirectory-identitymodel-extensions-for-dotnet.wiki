@@ -1,1 +1,0 @@
-# Release notes for 5.2.2
