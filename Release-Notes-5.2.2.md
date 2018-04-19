@@ -1,8 +1,8 @@
 # Features
-* Modify JwtHeader() to not call this P1
-* JsonWebKey.CreateECDsa() should throw an exception if the operating system is not Windows.
-* Add SourceLink to release builds
-* JsonWebKey KeyId is null resulting in JwtHeader with no kid
-* Odd instructions in an exception from the JWT handler
-* ES512/P-521 point parameter size is 66 bytes, not 64
-* CryptoProviderFactory.IsEcdsaAlgorithmSupported() doesn't ensure algorithms are compatible with the curves used by ECDSA keys
+* Calling the empty JwtHeader() constructor no longer results in the Alg, Kid, Typ, or SigningCredentials being set.
+* JsonWebKey.CreateECDsa() throws an exception if the operating system being used is not Windows.
+* SourceLink has been added to release builds. See [here](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/SourceLink) for more details.
+* The JsonWebKey 'KeyId' and 'kid' properties now refer to the same backing field (keeping them in sync).
+* Information that is useful for debugging/logging is now output before anything is logged.
+* ES512/P-521 point parameter size has been changed to 66 bytes (the correct value) from 64.
+* The check for valid ECDSA key size is done before any bytes are written, so it is no longer possible for overflow errors to occur.
