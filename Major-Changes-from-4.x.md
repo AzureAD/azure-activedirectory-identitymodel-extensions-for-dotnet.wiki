@@ -12,4 +12,3 @@
 * System.IdentityModel.Tokens is refactored into:
 * Microsoft.IdentityModel.Tokens: Includes support for crypto operations and other classes that are not token format specific e.g. CryptoProviderFactory, TokenValidationParameters etc.
 * System.IdentityModel.Tokens.Jwt: Includes classes for handling jwt tokens e.g. JwtSecurityTokenHandler.
-* [Click here for a full list of bug fixes in 5.x.](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aclosed%20label%3A%22Fix%205.x%22%20).
