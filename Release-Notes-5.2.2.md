@@ -1,4 +1,5 @@
 # Features
+* Added in support for caching SignatureProviders.
 * Calling the empty JwtHeader() constructor no longer results in the Alg, Kid, Typ, or SigningCredentials being set.
 * JsonWebKey.CreateECDsa() throws an exception if the operating system being used is not Windows.
 * SourceLink has been added to release builds. See [here](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/SourceLink) for more details.
