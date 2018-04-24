@@ -5,4 +5,4 @@
 * [Release Notes 5.1.3](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/Release-Notes-5.1.3)
 * [Release Notes 5.1.5](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/Release-Notes-5.1.5)
 * [Release Notes 5.2.1](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/Release-Notes-5.2.1)
-* [Release Notes 5.2.2](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/Release-Notes-5.2.2)
+* [Release Notes 5.2.2](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/Release-Notes-5.2.2) **(most recent)**
