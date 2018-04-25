@@ -1,5 +1,6 @@
 # Features
-* Added in support for caching SignatureProviders. Each time a signature is created or verified, a new cryptographic object is spun up and then disposed. Users now have the option of caching operators and have them reused for the lifetime of the process. There are different ways to do this. For process wide caching CryptoProviderFactory.DefaultCacheSignatureProviders = true. Will result in caching for all CryptoProviderFactories.
+* Added in support for caching SignatureProviders. Each time a signature is created or verified, a new cryptographic object is spun up and then disposed. Users now have the option of caching operators and have them reused for the lifetime of the process. There are different ways to do this. 
+For process wide caching CryptoProviderFactory.DefaultCacheSignatureProviders = true. Will result in caching for all CryptoProviderFactories.
 CryptoProviderFactory.Default.CacheSignatureProviders = true, will just set the Default, other factories will not cache.
 * Calling the empty JwtHeader() constructor no longer results in the Alg, Kid, Typ, or SigningCredentials being set.
 * JsonWebKey.CreateECDsa() throws an exception if the operating system being used is not Windows.
