@@ -15,8 +15,9 @@ This left developers in a bad spot. We updated Katana 4.x to take a dependency o
 3. Microsoft.IdentityModel.Protocols.OpenIdConnect
 4. Microsoft.IdentityModel.Protocols.WsFederation
 5. Microsoft.IdentityModel.Tokens
-6. Microsoft.IdentityModel.Xml
-7. System.IdentityModel.Tokens.Jwt
+6. Microsoft.IdentityModel.Tokens.Saml
+7. Microsoft.IdentityModel.Xml
+8. System.IdentityModel.Tokens.Jwt
 
 ### Users coding to Katana API's should see no changes, _however ..._
 #### It is important when upgrading to Katana 4.0, to remove all references to IdentityModel 4.x above in your project file.
