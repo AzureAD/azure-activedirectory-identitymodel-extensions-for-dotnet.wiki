@@ -2,7 +2,7 @@ Welcome to the azure-activedirectory-identitymodel-extensions-for-dotnet wiki!
 
 ### Getting started
 
-This repository, Identity Model Extensions contains the source code for 6 NuGet packages:
+This repository, Identity Model Extensions contains the source code for 8 NuGet packages:
 
 NuGet package | Description
 ------------- | -----------
