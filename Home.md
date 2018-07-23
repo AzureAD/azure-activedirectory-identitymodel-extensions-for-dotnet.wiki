@@ -13,7 +13,7 @@ NuGet package | Description
 [Microsoft.IdentityModel.Tokens](https://www.nuget.org/packages/Microsoft.IdentityModel.Tokens) |Includes types that provide support for SecurityTokens, Cryptographic operations: Signing, Verifying Signatures, Encryption.
 [Microsoft.IdentityModel.Tokens.Saml](https://www.nuget.org/packages/Microsoft.IdentityModel.Tokens.Saml) | Includes types that provide support for SamlTokens version 1 and 2.
 [Microsoft.IdentityModel.Xml](https://www.nuget.org/packages/Microsoft.IdentityModel.Xml) | Includes types that provide support for Reading / Writing XML with Enveloped Signatures.
-[System.IdentityModel.Tokens.Jwt](https://www.nuget.org/packages/System.IdentityModel.Tokens.Jwt) | Includes types that provide support for creating, serializing and validating JSON Web Tokens.
+[System.IdentityModel.Tokens.Jwt](https://www.nuget.org/packages/System.IdentityModel.Tokens.Jwt) | Includes types that provide support for creating, serializing and [validating](ValidatingTokens) JSON Web Tokens.
 
 ### Samples
 
