@@ -1,7 +1,7 @@
-Token Validation for a bearer token has is a multiple parts. The token is validated by checking that this is for the application, was issued by a trustable Security Token Server (STS), that the token's lifetime is in range, and that it was not tampered. There can also be special validations for instance that signing keys, when embedded in the tokens are trusted, and that the token is not being replayed.
+Token Validation for a bearer token has multiple parts. The token is validated by checking that this is for the application, was issued by a trustable Security Token Server (STS), that the token's lifetime is in range, and that it was not tampered. There can also be special validations for instance that signing keys, when embedded in the tokens are trusted, and that the token is not being replayed. Finally some protocols require specific validations
 
 ## Validators
-These steps are captured into Validators, which are all in one source file: https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/master/src/Microsoft.IdentityModel.Tokens/Validators.cs
+The validation steps are captured into Validators, which are all in one source file: [Microsoft.IdentityModel.Tokens/Validators.cs](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/master/src/Microsoft.IdentityModel.Tokens/Validators.cs)
  
 The validators are the following:
 
@@ -15,4 +15,5 @@ Validator | Description
 `ValidateTokenReplay` | Ensure the token is not replayed (this is a special case for some onetime use protocols)
  
 ## Protocol specific validators
-In addition to these validators, there are protocol specific validation rules. For example, OpenIdConnect requires the audience (‘aud’) claim to exist. See: https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/master/src/Microsoft.IdentityModel.Protocols.OpenIdConnect/OpenIdConnectProtocolValidator.cs#L382
+
+In addition to these validators, there are protocol specific validation rules. For example, OpenIdConnect requires the audience (‘aud’) claim to exist. See:[Microsoft.IdentityModel.Protocols.OpenIdConnect/OpenIdConnectProtocolValidator.cs#L382](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/master/src/Microsoft.IdentityModel.Protocols.OpenIdConnect/OpenIdConnectProtocolValidator.cs#L382)
