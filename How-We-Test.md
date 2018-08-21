@@ -15,7 +15,7 @@ You can find XUnit here: https://github.com/xunit
 
 ### Test Model
 Main components of our model are:
-1. [TheoryDataBase](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/test/Microsoft.IdentityModel.Tests/TheoryDataBase.cs#L37), a derived TheoryData type from XUnit that has some specific properties. Normally a derived TheoryData is designed for a specific scenario.
+1. [TheoryDataBase](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/test/Microsoft.IdentityModel.Tests/TheoryDataBase.cs#L37), a derived TheoryData type from XUnit that has some specific properties. Normally a derived TheoryDataBase is designed for a specific test.
 2. [CompareContext](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/test/Microsoft.IdentityModel.Tests/CompareContext.cs#L33)
 used to collect issues and report in a test run.
 3. [IdentityComparer](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/test/Microsoft.IdentityModel.Tests/IdentityComparer.cs#L52)that will detect if two objects are equal. Can populate a CompareContext.
