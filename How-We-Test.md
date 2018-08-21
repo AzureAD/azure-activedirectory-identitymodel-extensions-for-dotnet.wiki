@@ -1,0 +1,72 @@
+## Testing IdentityModel
+
+### Goals of our testing
+1. Multiple variations for similar scenarios. For example:
+	* Asymmetric signatures need to be tested for a number of algorithms and key types
+2. Ability to easily break on a specific variation.
+3. Ensure objects are as expected when created from different call graphs.
+	* When validating a token, we need to ensure that the identity presented to the application is deterministic and consistent.
+4. Minimize breaking changes. For example:
+	* Ensure Exceptions are thrown are the same between release.
+
+### Testing Framework
+We looked at XUnit, it seemed easy to use, integrates with VisualStudio and has a great the ability to run multiple variations. We focused a lot of testing using TheoryData.
+You can find XUnit here: https://github.com/xunit
+
+### Test Model
+Main components of our model are:
+1. [TheoryDataBase](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/test/Microsoft.IdentityModel.Tests/TheoryDataBase.cs#L37), a derived TheoryData type from XUnit that has some specific properties. Normally a derived TheoryData is designed for a specific scenario.
+2. [CompareContext](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/test/Microsoft.IdentityModel.Tests/CompareContext.cs#L33)
+used to collect issues and report in a test run.
+3. [IdentityComparer](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/test/Microsoft.IdentityModel.Tests/IdentityComparer.cs#L52)that will detect if two objects are equal. Can populate a CompareContext.
+4. [ExpectedException](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/test/Microsoft.IdentityModel.Tests/ExpectedException.cs#L41)checks that exceptions are of correct type and have expected message.
+
+We have a class [TestStubTests](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/test/Microsoft.IdentityModel.Tests/TestStub.cs#L18) that is a good place to understand the layout.
+The stub looks like:
+	`
+
+    public void TestStubTest1(TestStubTheoryData theoryData)
+	{
+		var context = TestUtilities.WriteHeader($"{this}.TestStubTest1", theoryData);
+    	try
+    	{
+    		var obj = new object();
+        	theoryData.ExpectedException.ProcessNoException(context);
+        	if (theoryData.CompareTo != null)
+        		IdentityComparer.AreEqual(obj, theoryData.CompareTo, context);
+		}
+     	catch (Exception ex)
+     	{
+     		theoryData.ExpectedException.ProcessException(ex, context);
+     	}
+		
+     	TestUtilities.AssertFailIfErrors(context);
+	}
+	
+	public static TheoryData<TestStubTheoryData> TestStubTheoryData
+    {
+    	get
+        {
+        	return new TheoryData<TestStubTheoryData>
+            {
+            	new TestStubTheoryData
+                {
+                	First = true,
+                    TestId = "TestStub1"
+       			}
+        	};
+    	}
+	}
+
+    public class TestStubTheoryData : TheoryDataBase
+    {
+     	public object CompareTo { get; set; }
+    }
+
+### Key Details
+1. Obtain a CompareContext calling TestUtilities.WriteHeader. This will print a nice string for the test run and help when it fails.
+2. In try - catch call ExpectedException.ProcessNoException - ProcessException, passing CompareContext
+3. Use IdentityComparer to check expected values, passing CompareContext
+4. Finish by calling TestUtilities.AssertFailIfErrors, passing CompareContext
+5. When setting TheoryDataBase.TestId, do not use spaces, underscores, dashes, periods. This is so that within the VisualStudio test explorer window, you can double click the TestId and copy to the clipboard.
+6. Always have the test take a single parameter derived from TheoryDataBase, that way a conditional break point can be set to: theoryData.TestId == "copied from clipboard"
