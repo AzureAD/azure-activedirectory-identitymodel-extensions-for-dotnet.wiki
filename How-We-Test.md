@@ -7,7 +7,7 @@
 3. Ensure objects are as expected when created from different call graphs.
 	* When validating a token, we need to ensure that the identity presented to the application is deterministic and consistent.
 4. Minimize breaking changes. For example:
-	* Ensure Exceptions are thrown are the same between release.
+	* Ensure Exceptions thrown are the same between releases.
 
 ### Testing Framework
 We looked at XUnit, it seemed easy to use, integrates with VisualStudio and has a great the ability to run multiple variations. We focused a lot of testing using TheoryData.
