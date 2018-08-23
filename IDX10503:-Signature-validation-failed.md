@@ -2,6 +2,6 @@ In some cases, *IDX10503: Signature validation failed* error is caused by dispos
 
 When a cryptographic object is disposed, and later used, it *may* implicitly make up a random new key.   
 
-**Solution:** Don't dispose a cryptographic object before it is used for signing or signature verification.
+**Solution:** A cryptographic object should not be disposed before it is used for signing or signature validation.
 
 Noticed in issues: [#968](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/issues/968) and [#994](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/issues/994)
