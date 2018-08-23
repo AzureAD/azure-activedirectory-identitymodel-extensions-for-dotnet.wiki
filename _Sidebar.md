@@ -6,3 +6,7 @@
 * Conceptual documentation
   * [Validating tokens](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/ValidatingTokens)
   * [Writing tests](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/How-We-Test)
+
+* FAQ
+  * [Signature validation failed](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/IDX10503:-Signature-validation-failed)
+
