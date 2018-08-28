@@ -1,5 +1,5 @@
 ### Reason for change
-Asp.Net Core uses IdentityModel 5.x for runtime support. IdentityModel 4.x uses System.IdentityModel.dll for Crypto, Token and Key support. It was not possible or desirable to port System.IdentityModel.dll to .Net Core, so IdentityModel 5.x was developed from the ground up to provide targets for .Net Core and .Net Desktop applications. 
+Asp.Net Core uses IdentityModel 5.x for runtime support. IdentityModel 4.x uses System.IdentityModel.dll for Crypto, Token, and Key support. It was not possible or desirable to port System.IdentityModel.dll to .Net Core, so IdentityModel 5.x was developed from the ground up to provide targets for .Net Core and .Net Desktop applications. 
 
 This left developers in a bad spot. We updated Katana 4.x to take a dependency on IdentityModel 5.x and are committed to maintaining back-compat moving forward.
 
@@ -20,7 +20,7 @@ This left developers in a bad spot. We updated Katana 4.x to take a dependency o
 8. System.IdentityModel.Tokens.Jwt
 
 ### Users coding to Katana API's should see no changes, _however ..._
-#### It is important when upgrading to Katana 4.0, to remove all references to IdentityModel 4.x above in your project file.
+#### When upgrading to Katana 4.0, it is important to remove all references to IdentityModel 4.x in your project file (listed below):
 1. System.IdentityModel.Tokens.Jwt
 2. Microsoft.IdentityModel.Protocol.Extensions
 
@@ -33,6 +33,6 @@ This left developers in a bad spot. We updated Katana 4.x to take a dependency o
 #### If you are coding to IdentityModel or derived classes
 1. Conceptually we now use _SecurityKey_ instead of _SecurityToken_ for crypto operations. This will break users that are adding _keys_ for validation. Just return _SecurityKey_.
 2. Types have moved into different namespaces. For example TokenValidationParameters is now in Microsoft.IdentityModel.Tokens rather than System.IdentityModel.Tokens.Jwt. There are several such changes.
-3. Exceptions _id's_ those (IDxxxx numbers) have changed. Each Assembly has had a numerical space set aside for it's _id's_. So some may have changed. This allows us to return unique _id's_ for all errors.
+3. Each assembly now has a numerical space set aside for it's _id's_. So some exceptions _id's_ (IDxxxx numbers) have changed. This allows us to return unique _id's_ for all errors.
 4. Microsoft.IdentityModel.Tokens types are used for _SecurityToken_ , _SecurityKey_ and _CryptoOperations_. There is quite a bit of conceptional difference between the old and new. Previous versions of IdentityModel viewed a _SecurityKey_ as having intelligence and could return an algorithm. We now think of _SecurityKey_ as just data that is used by a CryptoOperator (such as _SignatureProvider_) to perform operations. 
 
