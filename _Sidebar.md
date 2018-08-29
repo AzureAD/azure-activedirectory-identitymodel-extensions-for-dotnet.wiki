@@ -6,7 +6,7 @@
 * Conceptual documentation
   * [Validating tokens](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/ValidatingTokens)
   * [Writing tests](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/How-We-Test)
-
+  * [Outbound claim type mapping](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/OutboundClaimTypeMap)
 * FAQ
   * [SecurityTokenInvalidSignatureException](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/SecurityTokenInvalidSignatureException)
 
