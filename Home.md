@@ -4,13 +4,13 @@ Welcome to the azure-activedirectory-identitymodel-extensions-for-dotnet wiki!
 
 This repository, Identity Model Extensions contains the source code for 8 NuGet packages:
 
-NuGet package | Description
-------------- | -----------
-[Microsoft.IdentityModel.Logging](https://www.nuget.org/packages/Microsoft.IdentityModel.Logging) | Includes Event Source based logging support.
-[Microsoft.IdentityModel.Protocols](https://www.nuget.org/packages/Microsoft.IdentityModel.Protocols) | Provides base protocol support for OpenIdConnect and WsFederation.
-[Microsoft.IdentityModel.Protocols.OpenIdConnect](https://www.nuget.org/packages/Microsoft.IdentityModel.Protocols.OpenIdConnect) | Includes types that provide support for OpenIdConnect protocol.
+NuGet package | Description | Reference doc
+------------- | ----------- | -------------
+[Microsoft.IdentityModel.Logging](https://www.nuget.org/packages/Microsoft.IdentityModel.Logging) | Includes Event Source based logging support | 
+[Microsoft.IdentityModel.Protocols](https://www.nuget.org/packages/Microsoft.IdentityModel.Protocols) | Provides base protocol support for OpenIdConnect and WsFederation. | [Microsoft.IdentityModel.Protocols](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identitymodel.protocols?view=azure-dotnet)
+[Microsoft.IdentityModel.Protocols.OpenIdConnect](https://www.nuget.org/packages/Microsoft.IdentityModel.Protocols.OpenIdConnect) | Includes types that provide support for OpenIdConnect protocol | 
 [Microsoft.IdentityModel.Protocols.WsFederation](https://www.nuget.org/packages/Microsoft.IdentityModel.Protocols.WsFederation) | Includes types that provide support for WsFederation protocol.
-[Microsoft.IdentityModel.Tokens](https://www.nuget.org/packages/Microsoft.IdentityModel.Tokens) |Includes types that provide support for SecurityTokens, Cryptographic operations: Signing, Verifying Signatures, Encryption.
+[Microsoft.IdentityModel.Tokens](https://www.nuget.org/packages/Microsoft.IdentityModel.Tokens) |Includes types that provide support for SecurityTokens, Cryptographic operations: Signing, Verifying Signatures, Encryption. | [Microsoft.IdentityModel.Tokens](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identitymodel.tokens?view=azure-dotnet)
 [Microsoft.IdentityModel.Tokens.Saml](https://www.nuget.org/packages/Microsoft.IdentityModel.Tokens.Saml) | Includes types that provide support for SamlTokens version 1 and 2.
 [Microsoft.IdentityModel.Xml](https://www.nuget.org/packages/Microsoft.IdentityModel.Xml) | Includes types that provide support for Reading / Writing XML with Enveloped Signatures.
 [System.IdentityModel.Tokens.Jwt](https://www.nuget.org/packages/System.IdentityModel.Tokens.Jwt) | Includes types that provide support for creating, serializing and [validating](ValidatingTokens) JSON Web Tokens.
