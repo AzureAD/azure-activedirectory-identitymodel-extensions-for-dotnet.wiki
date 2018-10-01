@@ -6,7 +6,7 @@ This repository, Identity Model Extensions contains the source code for 8 NuGet 
 
 NuGet package | Description | Reference doc
 ------------- | ----------- | -------------
-[Microsoft.IdentityModel.Logging](https://www.nuget.org/packages/Microsoft.IdentityModel.Logging) | Includes Event Source based logging support | 
+[Microsoft.IdentityModel.Logging](https://www.nuget.org/packages/Microsoft.IdentityModel.Logging) | Includes Event Source based logging support | [api](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identitymodel.logging?view=azure-dotnet)
 [Microsoft.IdentityModel.Protocols](https://www.nuget.org/packages/Microsoft.IdentityModel.Protocols) | Provides base protocol support for OpenIdConnect and WsFederation. | [api](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identitymodel.protocols?view=azure-dotnet)
 [Microsoft.IdentityModel.Protocols.OpenIdConnect](https://www.nuget.org/packages/Microsoft.IdentityModel.Protocols.OpenIdConnect) | Includes types that provide support for OpenIdConnect protocol | 
 [Microsoft.IdentityModel.Protocols.WsFederation](https://www.nuget.org/packages/Microsoft.IdentityModel.Protocols.WsFederation) | Includes types that provide support for WsFederation protocol.
