@@ -10,5 +10,5 @@
  * [SourceLink](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/SourceLink)
  * [Writing tests](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/How-We-Test)
 * FAQ
-  * [SecurityTokenInvalidSignatureException](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/SecurityTokenInvalidSignatureException)
-
+  * [SecurityTokenInvalidSignatureException:IDX10503](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/SecurityTokenInvalidSignatureException)
+  * [SecurityTokenInvalidSignatureException:IDX10511](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/SecurityTokenInvalidSignatureException:-IDX10511)
