@@ -1,4 +1,8 @@
-This can occur if a JSonWebKey is constructed with a modulus that is 257 bytes and the first byte is '0' (ZERO)
+## IDX10511: Signature validation failed
+
+This exception message can be generated when a 'JsonWebKey' has a modulus of size 257 bytes and the first byte is a '0' (ZERO).
+***
+
 For example:
 
 ```
