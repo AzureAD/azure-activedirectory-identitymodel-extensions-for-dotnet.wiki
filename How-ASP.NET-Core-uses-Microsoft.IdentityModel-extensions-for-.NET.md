@@ -36,7 +36,7 @@ An example of ASP.NET Core app sing-in users with Azure AD is available from the
 `options` also has a property named `Events` which surfaces how:
 
 1. ASP.NET builds-up an [OpenIdConnectMessage](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/src/Microsoft.IdentityModel.Protocols.OpenIdConnect/OpenIdConnectMessage.cs) to send a request to Azure AD
-   > You have an opportunity to intercept this call and update the OpenIdConnectMessage by adding a handler to the `OnRedirectToIdentityProvider` event. This can be useful, for instance, if you want to enable single-sign-on, by providing login_hint and domain_hint, which will avoid Azure AD to display the select account dialog.
+   > You have an opportunity to intercept this call and update the OpenIdConnectMessage by adding a handler to the `OnRedirectToIdentityProvider(context)` event. This can be useful, for instance, if you want to enable single-sign-on, by providing login_hint and domain_hint, which will avoid Azure AD to display the select account dialog. Note that the context parameter of each event has members, some of which are Identity Model Extensions for .NET types (SecurityToken, OpenIdConnectMessage, etc …)
 
 2. It receives back another OpenIdConnectMessage. You can observe it by subscribing to the `OnMessageReceived` event.
 
