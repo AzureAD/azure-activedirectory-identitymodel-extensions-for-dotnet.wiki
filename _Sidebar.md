@@ -6,6 +6,7 @@
   * [Scenarios](scenarios)
   * [Validating tokens](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/ValidatingTokens)
    * [Outbound claim type mapping](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/OutboundClaimTypeMap)
+  * [How ASP.NET Core uses Microsoft.IdentityModel extensions for .NET]()
 * Contributing
  * [SourceLink](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/SourceLink)
  * [Writing tests](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/How-We-Test)
