@@ -61,5 +61,42 @@ If you want to understand how the pipeline works by seing traces, or setting bre
 
 ## Protected Web API
 
-The same kind of customization and pipeline exists in a protected Web API. For more details, see the following sample:
+The same kind of customization and pipeline exists in a protected Web API. For more details, see the following sample: https://github.com/Azure-Samples/active-directory-dotnet-native-aspnetcore-v2
 
+This sample contains a progressive tutorial made of two parts:
+
+Sub folder                    | Description
+----------------------------- | -----------
+[1. Desktop app calls Web API](https://github.com/Azure-Samples/active-directory-dotnet-native-aspnetcore-v2/tree/master/1.%20Desktop%20app%20calls%20Web%20API) | This first part, presents an ASP.NET Core 2.1 Web API protected by Azure Active Directory OAuth Bearer Authentication. This Web API is  exercised by a .NET Desktop WPF application. This subfolder contains a Visual Studio solution made of two applications: the desktop application (TodoListClient), and the Web API (TodoListService)
+[2. Web API now calls Microsoft Graph](https://github.com/Azure-Samples/active-directory-dotnet-native-aspnetcore-v2/tree/master/2.%20Web%20API%20now%20calls%20Microsoft%20Graph)  | The second part presents an increment where the Web API now calls Microsoft Graph on-behalf of the user signed-in in the desktop application. In this part, the Web API uses the Microsoft Authentication Library for .NET (MSAL.NET) to acquire a token for Microsoft Graph using the [on-behalf-of](https://aka.ms/msal-net-on-behalf-of) flow.
+
+The same kind of principles apply for Web APIs, replacing the `OpenIdConnectOptions` by `JwtBearerOptions` and `OpenIdConnectEvents` by `JwtBearerEvents`:
+
+```CSharp
+  services.Configure<JwtBearerOptions>(AzureADDefaults.JwtBearerAuthenticationScheme, options =>
+  {
+   // This is an Azure AD v2.0 Web API
+   options.Authority += "/v2.0";
+
+   // The valid audiences are both the Client ID (options.Audience) and api://{ClientID}
+   options.TokenValidationParameters.ValidAudiences = new string[] { options.Audience, $"api://{options.Audience}" };
+
+   // Instead of using the default validation (validating against a single tenant, as we do in line of business apps),
+   // we inject our own multitenant validation logic (which even accepts both V1 and V2 tokens)
+   options.TokenValidationParameters.IssuerValidator = AadIssuerValidator.ValidateAadIssuer;
+
+
+   // When an access token for our own Web API is validated, we add it to MSAL.NET's cache so that it can
+   // be used from the controllers.
+   options.Events = new JwtBearerEvents();
+   options.Events.OnTokenValidated = async context =>
+   {
+    var tokenAcquisition = context.HttpContext.RequestServices.GetRequiredService<ITokenAcquisition>();
+    var scopes = new string[] { "user.read" };
+    context.Success();
+
+    // Adds the token to the cache, and also handles the incremental consent and claim challenges
+    tokenAcquisition.AddAccountToCacheFromJwt(context, scopes);
+   };
+
+```
