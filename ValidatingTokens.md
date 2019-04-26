@@ -11,7 +11,6 @@ Validator | Description
 `ValidateIssuer` | Ensures that the token was issued by a STS I trust (from someone I TRUST)
 `ValidateIssuerSigningKey` | Ensures the application validating the token trusts the key that was used to sign the token (this is a special case where the key is embedded in the token, usually this is not required)
 `ValidateLifetime` | Ensures that the token is still (or already) valid. This is done by checking that the lifetime of the token (notbefore, expires) is in range
-`ValidateSignature` | Ensures that the token has not been tampered
 `ValidateTokenReplay` | Ensure the token is not replayed (this is a special case for some onetime use protocols)
  
 ## Protocol specific validators
