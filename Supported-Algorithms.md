@@ -25,12 +25,12 @@
 ### ECDsa
 IdentityModel Target /<br>Algorithm name  | .NET 4.5 | .NET 4.5.1 | .NET 4.6.1 | .NET Standard 1.4 | .NET Standard 2.0
 | -------------- | :-----: | :-------: | :------: | :---------------: | :---------------: |
-**EcdsaSha256** <br>(`ES256`) | ✅ | ✅ | ✅ | [❔](#---not-supported-on-non-windows-system) | ✅
-**EcdsaSha384** <br>(`ES384`) | ✅ | ✅ | ✅ | [❔](#---not-supported-on-non-windows-system) | ✅
-**EcdsaSha512** <br>(`ES512`) | ✅ | ✅ | ✅| [❔](#---not-supported-on-non-windows-system) | ✅
-**EcdsaSha256Signature** <br>(`http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256`) | ✅ | ✅ | ✅ | [❔](#---not-supported-on-non-windows-system) | ✅
-**EcdsaSha384Signature** <br>(`http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384`) | ✅ | ✅ | ✅ | [❔](#---not-supported-on-non-windows-system) | ✅
-**EcdsaSha512Signature** <br>(`http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512`) | ✅ | ✅ | ✅| [❔](#---not-supported-on-non-windows-system) | ✅
+**EcdsaSha256** <br>(`ES256`) | ✅ | ✅ | ✅ | [❔](#---not-supported-on-non-windows-systems) | ✅
+**EcdsaSha384** <br>(`ES384`) | ✅ | ✅ | ✅ | [❔](#---not-supported-on-non-windows-systems) | ✅
+**EcdsaSha512** <br>(`ES512`) | ✅ | ✅ | ✅| [❔](#---not-supported-on-non-windows-systems) | ✅
+**EcdsaSha256Signature** <br>(`http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256`) | ✅ | ✅ | ✅ | [❔](#---not-supported-on-non-windows-systems) | ✅
+**EcdsaSha384Signature** <br>(`http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384`) | ✅ | ✅ | ✅ | [❔](#---not-supported-on-non-windows-systems) | ✅
+**EcdsaSha512Signature** <br>(`http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512`) | ✅ | ✅ | ✅| [❔](#---not-supported-on-non-windows-systems) | ✅
 
 #### ❔ - [Not supported on non-Windows systems.](https://aka.ms/IdentityModel/create-ecdsa)
 
