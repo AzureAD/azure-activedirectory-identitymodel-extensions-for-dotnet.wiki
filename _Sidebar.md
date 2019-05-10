@@ -9,7 +9,8 @@
   * [How ASP.NET Core uses Microsoft.IdentityModel extensions for .NET](How-ASP.NET-Core-uses-Microsoft.IdentityModel-extensions-for-.NET)
 * Contributing
  * [SourceLink](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/SourceLink)
- * [Writing tests](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/How-We-Test)
+ * [Supported algorithms](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/Supported-Algorithms) 
+* [Writing tests](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/How-We-Test)
 * SecurityTokenInvalidSignatureException
   * [IDX10503](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/SecurityTokenInvalidSignatureException)
   * [IDX10511](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/SecurityTokenInvalidSignatureException:-IDX10511)
