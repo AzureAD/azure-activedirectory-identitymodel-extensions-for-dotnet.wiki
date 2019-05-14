@@ -7,8 +7,7 @@
   * [Validating tokens](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/ValidatingTokens)
    * [Outbound claim type mapping](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/OutboundClaimTypeMap)
   * [How ASP.NET Core uses Microsoft.IdentityModel extensions for .NET](How-ASP.NET-Core-uses-Microsoft.IdentityModel-extensions-for-.NET)
-  * [Plugging in a custom CryptoProvider](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/Plugging-in-a-custom-CryptoProvider)
-* Contributing
+  * [Using a custom CryptoProvider](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/Using-a-custom-CryptoProvider)
  * [SourceLink](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/SourceLink)
  * [Supported algorithms](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/Supported-Algorithms) 
 * [Writing tests](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/How-We-Test)
