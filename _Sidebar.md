@@ -15,4 +15,4 @@
   * [IDX10503](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/SecurityTokenInvalidSignatureException)
   * [IDX10511](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/SecurityTokenInvalidSignatureException:-IDX10511)
 * Frequently Asked Questions 
-  * [[PII is hidden]](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/%5BPII-is-hidden%5D)
+  * [[PII is hidden]](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/PII)
