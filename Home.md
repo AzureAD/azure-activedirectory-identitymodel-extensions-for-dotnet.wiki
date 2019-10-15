@@ -1,4 +1,4 @@
-Welcome to Microsoft.IdentityModel wiki!
+Welcome to Microsoft.IdentityModel
 
 ### Getting started
 
