@@ -1,4 +1,4 @@
-Welcome to the azure-activedirectory-identitymodel-extensions-for-dotnet wiki!
+Welcome to Microsoft.IdentityModel wiki!
 
 ### Getting started
 
