@@ -1,0 +1,3 @@
+DateTime values used by this library are expected to be in UTC. If a DateTime is not in UTC, it will be converted to UTC.
+
+For example, when creating a token using `JsonWebTokenHandler.CreateToken(SecurityTokenDescriptor tokenDescriptor)`, the DateTime properties on the `SecurityTokenDescriptor` (`Expires`, `IssuedAt`, and `NotBefore`) will all be converted to UTC during the token creation process.
