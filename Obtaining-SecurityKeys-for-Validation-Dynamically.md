@@ -1,5 +1,3 @@
-### Often times one needs to obtain a key dynamically at runtime
-
 An easy way to do this is using a delegate on TokenValidationParameters.
 Then when validating the signature, our runtime will call the delegate to obtain keys.
 
