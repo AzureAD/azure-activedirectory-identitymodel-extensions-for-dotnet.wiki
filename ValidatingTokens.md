@@ -16,6 +16,6 @@ Validator | Description
 `ValidateLifetime` | Ensures that the token is still (or already) valid. This is done by checking that the lifetime of the token (notbefore, expires) is in range
 `ValidateTokenReplay` | Ensure the token is not replayed (this is a special case for some onetime use protocols)
  
-## Protocol specific validators
+### Protocol specific validators
 
 In addition to these validators, there are protocol specific validation rules. For example, OpenIdConnect requires the audience (‘aud’) claim to exist. See:[Microsoft.IdentityModel.Protocols.OpenIdConnect/OpenIdConnectProtocolValidator.cs#L382](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/master/src/Microsoft.IdentityModel.Protocols.OpenIdConnect/OpenIdConnectProtocolValidator.cs#L382)
