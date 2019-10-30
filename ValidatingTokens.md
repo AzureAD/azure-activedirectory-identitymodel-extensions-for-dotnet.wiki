@@ -1,9 +1,9 @@
 Token Validation for has multiple parts. The token is validated by checking that it is for the application, that it was issued by a trusted Identity Provider (IDP), that the token's lifetime is in range, and that it was not tampered with. There can also be special validations. For instance, it is possible to validate that signing keys (when embedded in a token) are trusted and that the token is not being replayed. Finally, some protocols require specific validations.
-## Dynamically obtaining SecurityKey for validating signatures
+### Dynamically obtaining SecurityKey(s) for validating signatures
 Normally we obtain SecurityKeys for you by reaching out to the IDP (Discovery or Metadata). Sometimes it is necessary to obtain keys dynamically at runtime. Perhaps they are in a database, cached somewhere or Mutual TLS is being used.
 Here is how to do that.
 [Dynamically obtaining signing keys at runtime](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/Obtaining-SecurityKeys-for-Validation-Dynamically)
-## Validators
+### Validators
 The validation steps are captured into Validators, which are all in one source file: [Microsoft.IdentityModel.Tokens/Validators.cs](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/master/src/Microsoft.IdentityModel.Tokens/Validators.cs)
  
 The validators are the following:
