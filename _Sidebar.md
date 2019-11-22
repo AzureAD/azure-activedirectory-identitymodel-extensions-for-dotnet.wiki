@@ -1,7 +1,7 @@
 <a href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki">Overview</a>
 
 <details>
-    <summary>Conceptual documentation</summary>
+    <summary>Conceptual Documentation</summary>
     <ul>
         <li><a
                 href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/scenarios">Scenarios</a>
