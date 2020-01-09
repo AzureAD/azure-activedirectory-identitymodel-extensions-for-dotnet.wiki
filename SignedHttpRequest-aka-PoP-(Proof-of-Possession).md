@@ -6,7 +6,7 @@ A SignedHttpRequest provides a mechanism to bind an http request to a (PoP) toke
 
 Proof-of-Possession (PoP) represents a concept that can be implemented in many different ways. This implementation of PoP is based on the SignedHttpRequest spec and it's named SignedHttpRequest to make a clear distinction between other existing and future PoP implementations.
 
-SignedHttpRequest is released as another IdentityModel assembly (Microsoft.IdentityModel.Protocols.SignedHttpRequest) and will start appearing with IdentityModel 6+ releases.
+SignedHttpRequest will be released as another IdentityModel assembly (Microsoft.IdentityModel.Protocols.SignedHttpRequest) and will start appearing with IdentityModel 6+ releases.
 
 ## Common Issues
 
