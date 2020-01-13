@@ -15,6 +15,7 @@ NuGet package | Description | Reference doc
 [Microsoft.IdentityModel.Xml](https://www.nuget.org/packages/Microsoft.IdentityModel.Xml) | Includes types that provide support for Reading / Writing XML with Enveloped Signatures. | [api](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identitymodel.xml?view=azure-dotnet)
 [System.IdentityModel.Tokens.Jwt](https://www.nuget.org/packages/System.IdentityModel.Tokens.Jwt) | Includes types that provide support for creating, serializing and [validating](ValidatingTokens) JSON Web Tokens. | [api](https://docs.microsoft.com/en-us/dotnet/api/system.identitymodel.tokens?view=netframework-4.7.2)
 [Microsoft.IdentityModel.Tokens.JsonWebTokens](https://www.nuget.org/packages/Microsoft.IdentityModel.JsonWebTokens) | Includes types that provide support for creating, serializing and [validating](ValidatingTokens) JSON Web Tokens. This is a newer, faster version of System.IdentityModel.Tokens.Jwt that has additional functionality.| 
+[Microsoft.IdentityModel.KeyVaultExtensions](https://www.nuget.org/packages/Microsoft.IdentityModel.KeyVaultExtensions) | Includes types that provide support for signing and encrypting tokens with Azure Key Vault.| 
 
 ### Samples
 
