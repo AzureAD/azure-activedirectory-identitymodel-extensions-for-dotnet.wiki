@@ -18,6 +18,8 @@
         <li><a
                 href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/Using-a-custom-CryptoProvider">Using
                 a custom CryptoProvider</a></li>
+        <li><a
+                href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/SignedHttpRequest-aka-PoP-(Proof-of-Possession)">SignedHttpRequest aka PoP (Proof-of-Possession)</a></li>
     </ul>
 </details>
 <details>
