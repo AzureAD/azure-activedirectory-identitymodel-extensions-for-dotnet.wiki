@@ -43,7 +43,7 @@ var tokenValidationResult = jsonWebTokenHandler.ValidateToken(jwe, tokenValidati
 The `TokenValidationResult` class is a part of the `Microsoft.IdentityModel.Tokens` library and can be found [here](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/src/Microsoft.IdentityModel.Tokens/TokenValidationResult.cs).
 
 The `KeyingMaterial` class mentioned above is used by our tests and can be found [here](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/test/Microsoft.IdentityModel.TestUtils/KeyingMaterial.cs).
-## Special cases
+## Special creation/validation cases
 
 ### Creating a JWE with an inner token that has a different type
 
