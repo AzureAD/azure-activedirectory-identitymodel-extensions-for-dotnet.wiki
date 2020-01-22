@@ -20,6 +20,8 @@
                 a custom CryptoProvider</a></li>
         <li><a
                 href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/SignedHttpRequest-aka-PoP-(Proof-of-Possession)">SignedHttpRequest aka PoP (Proof-of-Possession)</a></li>
+        <li><a
+                href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/Creating-and-Validating-JWEs-(Json-Web-Encryptions)">Creating and Validating JWEs (Json Web Encryptions)</a></li>
     </ul>
 </details>
 <details>
