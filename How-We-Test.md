@@ -1,12 +1,12 @@
 ## Testing IdentityModel
 
 ### Goals of our testing
-1. Multiple variations for similar scenarios. For example:
+1. Multiple variations for similar scenarios:
 	* Asymmetric signatures need to be tested for a number of algorithms and key types
 2. Ability to easily break on a specific variation.
 3. Ensure objects are as expected when created from different call graphs.
 	* When validating a token, we need to ensure that the identity presented to the application is deterministic and consistent.
-4. Minimize breaking changes. For example:
+4. Minimize breaking changes:
 	* Ensure Exceptions thrown are the same between releases.
 	* Extensibility (virtuals, delegates) are called consistently.
 	* Naming and ordering of parameters does not change.
