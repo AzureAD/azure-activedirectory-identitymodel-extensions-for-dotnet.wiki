@@ -8,6 +8,8 @@
 	* When validating a token, we need to ensure that the identity presented to the application is deterministic and consistent.
 4. Minimize breaking changes. For example:
 	* Ensure Exceptions thrown are the same between releases.
+	* Extensibility (virtuals, delegates) are called consistently.
+	* Naming and ordering of parameters does not change.
 
 ### Testing Framework
 We are using XUnit since it is easy to use, integrates with VisualStudio and has the ability to run multiple variations. We focus a lot of testing using TheoryData.
