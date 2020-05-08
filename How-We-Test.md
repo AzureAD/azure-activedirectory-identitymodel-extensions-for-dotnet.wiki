@@ -33,6 +33,7 @@ The stub looks like:
 ```cs
 public class TestStubTests
 {
+    [Theory, MemberData(nameof(TestStubTheoryData))]
     public void TestStubTest1(TestStubTheoryData theoryData)
     {
         var context = TestUtilities.WriteHeader($"{this}.TestStubTest1", theoryData);
