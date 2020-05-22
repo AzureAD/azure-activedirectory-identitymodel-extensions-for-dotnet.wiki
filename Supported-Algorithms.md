@@ -14,6 +14,7 @@
 | **RsaSsaPssSha256** <br>(`PS256`) | ❌ | [❓](#---supported-only-by-windows-cng-rsacryptoserviceprovider-doesnt-support-pss) | [❔](#---not-available-on-unix-systems-running-net-core--21) |
 | **RsaSsaPssSha384** <br>(`PS384`) | ❌ | [❓](#---supported-only-by-windows-cng-rsacryptoserviceprovider-doesnt-support-pss) | [❔](#---not-available-on-unix-systems-running-net-core--21) |
 | **RsaSsaPssSha512** <br>(`PS512`) | ❌ | [❓](#---supported-only-by-windows-cng-rsacryptoserviceprovider-doesnt-support-pss) | [❔](#---not-available-on-unix-systems-running-net-core--21) |
+| **RsaSsaPssSha256Signature**<br> (`http://www.w3.org/2007/05/xmldsig-more#sha256rsa-MGF1`) | ❌ | [❓](#---supported-only-by-windows-cng-rsacryptoserviceprovider-doesnt-support-pss) | [❔](#---not-available-on-unix-systems-running-net-core--21) 
 | **RsaSsaPssSha384Signature**<br> (`http://www.w3.org/2007/05/xmldsig-more#sha384rsa-MGF1`) | ❌ | [❓](#---supported-only-by-windows-cng-rsacryptoserviceprovider-doesnt-support-pss) | [❔](#---not-available-on-unix-systems-running-net-core--21) 
 | **RsaSsaPssSha512Signature**<br> (`http://www.w3.org/2007/05/xmldsig-more#sha512-rsa-MGF1`) | ❌ | [❓](#---supported-only-by-windows-cng-rsacryptoserviceprovider-doesnt-support-pss) | [❔](#---not-available-on-unix-systems-running-net-core--21) |
 
