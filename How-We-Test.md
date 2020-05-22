@@ -61,7 +61,7 @@ public class TestStubTests
                 new TestStubTheoryData
                 {
                     First = true,
-					ExpectedException = ExpectedException.SecurityTokenInvalidLifetimeException("IDX10230:"),
+                    ExpectedException = ExpectedException.SecurityTokenInvalidLifetimeException("IDX10230:"),
                     TestId = "TestStub1"
                 }
             };
