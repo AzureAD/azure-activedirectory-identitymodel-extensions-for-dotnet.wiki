@@ -25,7 +25,7 @@ Main components of our model are:
 2. [CompareContext](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/test/Microsoft.IdentityModel.TestUtils/CompareContext.cs#L33) 
 is used to collect issues and report in a test run.
 3. [IdentityComparer](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/test/Microsoft.IdentityModel.TestUtils/IdentityComparer.cs#L52) is used to detect if two objects are equal. Can populate a CompareContext.
-4. [ExpectedException](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/test/Microsoft.IdentityModel.TestUtils/ExpectedException.cs#L41) is used to check that exceptions are of the correct type and have the expected message. Adding a postfix of ':' when specifying expected exception message helps ensure correctness.
+4. [ExpectedException](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/test/Microsoft.IdentityModel.TestUtils/ExpectedException.cs#L41) is used to check that exceptions are of the correct type and have the expected message. Adding a postfix of ':' when specifying the expected exception message helps ensure correctness.
 
 We have a class [TestStubTests](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/test/Microsoft.IdentityModel.TestUtils/TestStub.cs#L17) that is a good place to understand the layout.
 The stub looks like:
