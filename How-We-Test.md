@@ -25,7 +25,7 @@ Main components of our model are:
 2. [CompareContext](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/test/Microsoft.IdentityModel.TestUtils/CompareContext.cs#L33) 
 is used to collect issues and report in a test run.
 3. [IdentityComparer](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/test/Microsoft.IdentityModel.TestUtils/IdentityComparer.cs#L52) is used to detect if two objects are equal. Can populate a CompareContext.
-4. [ExpectedException](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/test/Microsoft.IdentityModel.TestUtils/ExpectedException.cs#L41) is used to check that exceptions are of the correct type and have the expected message.
+4. [ExpectedException](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/test/Microsoft.IdentityModel.TestUtils/ExpectedException.cs#L41) is used to check that exceptions are of the correct type and have the expected message. Postfix of ':' when specifying expected exception message helps ensure correctness.
 
 We have a class [TestStubTests](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/test/Microsoft.IdentityModel.TestUtils/TestStub.cs#L17) that is a good place to understand the layout.
 The stub looks like:
@@ -61,6 +61,7 @@ public class TestStubTests
                 new TestStubTheoryData
                 {
                     First = true,
+					ExpectedException = ExpectedException.SecurityTokenInvalidLifetimeException("IDX10230:"),
                     TestId = "TestStub1"
                 }
             };
@@ -77,7 +78,7 @@ public class TestStubTheoryData : TheoryDataBase
 ### Key Details
 
 1. Obtain a CompareContext calling TestUtilities.WriteHeader. This will print a nice string for the test run and assist with debugging when it fails.
-2. In a try - catch call ExpectedException.ProcessNoException - ProcessException, passing CompareContext
+2. In a try - catch call ExpectedException.ProcessNoException - ProcessException, passing CompareContext.
 3. Use IdentityComparer to check expected values, passing CompareContex.
 4. Finish by calling TestUtilities.AssertFailIfErrors, passing CompareContext.
 5. When setting TheoryDataBase.TestId, do not use spaces, underscores, dashes, periods. This is so that within the VisualStudio test explorer window, you can double click the TestId and copy to the clipboard.
