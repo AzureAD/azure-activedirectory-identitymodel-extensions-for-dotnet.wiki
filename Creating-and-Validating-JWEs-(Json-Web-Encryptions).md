@@ -8,15 +8,15 @@ The process of creating a JWE is very similar to the process of creating a JWS, 
 
 ```c#
 var payload = new JObject()
-            {
-                { JwtRegisteredClaimNames.Email, "Bob@contoso.com" },
-                { JwtRegisteredClaimNames.GivenName, "Bob" },
-                { JwtRegisteredClaimNames.Iss, "http://Default.Issuer.com"; },
-                { JwtRegisteredClaimNames.Aud, "http://Default.Audience.com" },
-                { JwtRegisteredClaimNames.Iat, EpochTime.GetIntDate(DateTime.Parse("2017-03-17T18:33:37.095Z")).ToString() },
-                { JwtRegisteredClaimNames.Nbf, EpochTime.GetIntDate(DateTime.Parse("2017-03-17T18:33:37.080Z")).ToString() },
-                { JwtRegisteredClaimNames.Exp, EpochTime.GetIntDate(DateTime.Parse("2021-03-17T18:33:37.080Z")).ToString() },
-            }.ToString();
+{
+    { JwtRegisteredClaimNames.Email, "Bob@contoso.com" },
+    { JwtRegisteredClaimNames.GivenName, "Bob" },
+    { JwtRegisteredClaimNames.Iss, "http://Default.Issuer.com"; },
+    { JwtRegisteredClaimNames.Aud, "http://Default.Audience.com" },
+    { JwtRegisteredClaimNames.Iat, EpochTime.GetIntDate(DateTime.Parse("2017-03-17T18:33:37.095Z")).ToString() },
+    { JwtRegisteredClaimNames.Nbf, EpochTime.GetIntDate(DateTime.Parse("2017-03-17T18:33:37.080Z")).ToString() },
+    { JwtRegisteredClaimNames.Exp, EpochTime.GetIntDate(DateTime.Parse("2021-03-17T18:33:37.080Z")).ToString() },
+}.ToString();
 
 var jsonWebTokenHandler = new JsonWebTokenHandler();
 var signingCredentials = Default.SymmetricSigningCredentials;
@@ -31,18 +31,23 @@ The `Default` class mentioned above is used by our tests and can be found [here]
 ```c#
 var jsonWebTokenHandler = new JsonWebTokenHandler();
 var tokenValidationParameters = new TokenValidationParameters
-            {
-                TokenDecryptionKey = KeyingMaterial.RsaSecurityKey_2048,
-                IssuerSigningKey = Default.SymmetricSigningKey256,
-                ValidAudience = "http://Default.Audience.com",
-                ValidIssuer = "http://Default.Issuer.com";,
-            };
+{
+    TokenDecryptionKey = KeyingMaterial.RsaSecurityKey_2048,
+    IssuerSigningKey = Default.SymmetricSigningKey256,
+    ValidAudience = "http://Default.Audience.com",
+    ValidIssuer = "http://Default.Issuer.com";,
+};
 var tokenValidationResult = jsonWebTokenHandler.ValidateToken(jwe, tokenValidationParameters);
 ```
 
 The `TokenValidationResult` class is a part of the `Microsoft.IdentityModel.Tokens` library and can be found [here](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/src/Microsoft.IdentityModel.Tokens/TokenValidationResult.cs).
 
 The `KeyingMaterial` class mentioned above is used by our tests and can be found [here](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/test/Microsoft.IdentityModel.TestUtils/KeyingMaterial.cs).
+
+The code example above uses `TokenDecryptionKey` which is for the case of a single decryption key.
+Use `TokenDecryptionKeys` if there are multiple decryption keys that can be used or 
+`TokenDecryptionKeyResolver` if the decryption key needs to be resolved dynamically
+
 ## Special creation/validation cases
 
 ### Creating a JWE with an inner token that has a different type
@@ -52,8 +57,7 @@ To change the 'typ' header value in either a JWS or JWE, you need to use one of 
 ```c#
 var jsonWebTokenHandler = new JsonWebTokenHandler();
 var type = "DifferentType";
-var jwsWithDifferentType = jsonWebTokenHandler.CreateToken(payload, new Dictionary<string, object>() { { JwtHeaderParameterNames.Typ, type } 
-});
+var jwsWithDifferentType = jsonWebTokenHandler.CreateToken(payload, new Dictionary<string, object>() { { JwtHeaderParameterNames.Typ, type } });
 var jwe = jsonWebTokenHandler.EncryptToken(jwsWithDifferentType, encryptingCredentials);
 ```
 
