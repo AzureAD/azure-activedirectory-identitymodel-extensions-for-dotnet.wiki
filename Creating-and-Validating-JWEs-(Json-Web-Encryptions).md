@@ -1,4 +1,4 @@
-JWEs allow you to protect sensitive data in JWT tokens so that only the intended recipient is able to read it. There are multiple algorithms available to encrypt a JWE. One common way is for the sender to encrypt with symmetric key and encrypt the symmetric key with the public key of the recipient. The receiver decrypts the symmetric key with corresponding private key and then decrypts the JWE.
+JWEs allow you to protect sensitive data in JWT tokens so that only the intended recipient is able to read it. There are multiple algorithms available to encrypt a JWE. One common way is for the sender to encrypt with a symmetric key and then the symmetric key is encrypted using the public key of the recipient. The receiver decrypts the symmetric key with corresponding private key and then decrypts the JWE. IdentityModel does all the work for you.
 
 In order to create and validate JWEs, you will first need to install the `Microsoft.IdentityModel.JsonWebTokens` library.
 
