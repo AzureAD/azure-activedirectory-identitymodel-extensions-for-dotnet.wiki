@@ -19,3 +19,41 @@ Validator | Description
 ### Protocol specific validators
 
 In addition to these validators, there are protocol specific validation rules. For example, OpenIdConnect requires the audience (‘aud’) claim to exist. See:[Microsoft.IdentityModel.Protocols.OpenIdConnect/OpenIdConnectProtocolValidator.cs#L382](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/master/src/Microsoft.IdentityModel.Protocols.OpenIdConnect/OpenIdConnectProtocolValidator.cs#L382)
+
+### Custom validators
+
+The `TokenValidationParameters` class gives you the option of providing validation delegates for a variety of properties on the token. By implementing the validation delegate and setting it on the TokenValidationParameters, you can add in custom validation logic (e.g. custom lifetime validation).
+
+The validation delegates present on `TokenValidationParameters` are:
+
+```c#
+public delegate SecurityToken SignatureValidator(string token, TokenValidationParameters validationParameters);
+public delegate bool TokenReplayValidator(DateTime? expirationTime, string securityToken, TokenValidationParameters validationParameters);
+public delegate string TypeValidator(string type, SecurityToken securityToken, TokenValidationParameters validationParameters);
+public delegate bool AlgorithmValidator(string algorithm, SecurityKey securityKey, SecurityToken securityToken, TokenValidationParameters validationParameters);
+public delegate bool AudienceValidator(IEnumerable<string> audiences, SecurityToken securityToken, TokenValidationParameters validationParameters);
+public delegate string IssuerValidator(string issuer, SecurityToken securityToken, TokenValidationParameters validationParameters);
+public delegate bool LifetimeValidator(DateTime? notBefore, DateTime? expires, SecurityToken securityToken, TokenValidationParameters validationParameters);
+```
+
+Example of a custom lifetime validation delegate:
+
+```c#
+public static bool CustomLifetimeValidator(DateTime? notBefore, DateTime? expires, SecurityToken token, TokenValidationParameters validationParameters)
+{
+     if (...)
+         return true;
+     else (...)
+         return false;
+}
+```
+
+Setting the validation delegate:
+```c#
+var tokenValidationParameters = new TokenValidationParameters();
+tokenValidationParameters.LifetimeValidator = CustomLifetimeValidator;
+
+```
+
+NOTE: If a validation delegate is provided, it is responsible for ALL validation involving the property in question.
+The library will NOT do any additional checks.
