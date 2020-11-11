@@ -58,5 +58,8 @@
                 do we test the library?</a></li>
         <li><a
                 href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/Workaround-when-WsFederationMessage.GetToken()-returns-a-string-with-%22&%23xD;%22-in-SAML-that-breaks-signature-validation.">Signature Failures with WS-Federation signin message.</a></li>
+      <li>
+        <a href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/How-to-log-from-IdentityModelEventSource.Logger">How to log from IdentityModelEventSource</a>
+      </li>
     </ul>
 </details>
