@@ -3,6 +3,8 @@
 <details>
     <summary>Conceptual Documentation</summary>
     <ul>
+       <li> <a href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/Use-of-TokenValidationParameters.ValidateIssuerSigningKey">Using TokenValidationParameters.ValidateIssuerSigningKey</a>
+        </li>
         <li><a
                 href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/scenarios">Scenarios</a>
         </li>
