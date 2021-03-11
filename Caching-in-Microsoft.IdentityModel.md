@@ -4,4 +4,6 @@ Before version 6.9.0, a simple `ConcurrentDictionary` was used for caching signa
 
 In version 6.9.0, the cache was modified to have a size limit and to automatically evict entries upon reaching 95% of max capacity. On the netstandard2.0 target, `Microsoft.Extensions.Caching.Memory.MemoryCache` is used to achieve this. On the net45, net461, and net 472 desktop targets, we are using our own implementation of a simple LRU cache. The size limit of this cache can be modified by changing the value of `SizeLimit` on the `CryptoProviderCacheOptions`.
 
-_NOTE:_ When creating a signature provider with `CryptoProviderFactory.CacheSignatureProviders = true`, it is important not to dispose of the keying material associated with that `SignatureProvider` while it is still in the cache.
+_IMPORTANT NOTES:_ 
+* When creating a signature provider with `CryptoProviderFactory.CacheSignatureProviders = true`, it is important not to dispose of the keying material associated with that `SignatureProvider` while it is still in the cache. 
+* `SignatureProviders` that have key with an empty `InternalId` property will not be cached.
