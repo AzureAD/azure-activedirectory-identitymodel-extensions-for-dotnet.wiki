@@ -25,7 +25,7 @@
         <li><a
                 href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/Creating-and-Validating-JWEs-(Json-Web-Encryptions)">Creating and Validating JWEs (Json Web Encryptions)</a></li>
         <li><a
-                href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/Caching-in-Microsoft.IdentityModel)">Caching in Microsoft.IdentityModel</a></li>
+                href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/Caching-in-Microsoft.IdentityModel">Caching in Microsoft.IdentityModel</a></li>
     </ul>
 </details>
 <details>
