@@ -2,7 +2,7 @@ When signing and verifying tokens, we create `SignatureProviders` using the `Cry
 
 Before version 6.9.0, a simple `ConcurrentDictionary` was used for caching signature providers. This meant that the cache had no size limit or eviction policies, and had the potential of overflowing.
 
-In version 6.9.0, the cache was modified to have a size limit and to automatically evict entries upon reaching 95% of max capacity. On the netstandard2.0 target, `Microsoft.Extensions.Caching.Memory.MemoryCache` is used to achieve this. On the net45, net461, and net 472 desktop targets, we are using our own implementation of a simple LRU cache. The size limit of this cache can be modified by changing the value of `SizeLimit` on the `CryptoProviderCacheOptions`.
+In version 6.9.0, the cache was modified to have a size limit and to automatically evict entries upon reaching 95% of max capacity. We are using our own implementation of a simple LRU cache across all targets (netstandard2.0, net472, net461, and net45). The size limit of this cache can be modified by changing the value of `SizeLimit` on the `CryptoProviderCacheOptions`.
 
 _IMPORTANT NOTES:_ 
 * When creating a signature provider with `CryptoProviderFactory.CacheSignatureProviders = true`, it is important not to dispose of the keying material associated with that `SignatureProvider` while it is still in the cache. 
