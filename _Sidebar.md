@@ -27,7 +27,7 @@
         <li><a
                 href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/Caching-in-Microsoft.IdentityModel">Caching in Microsoft.IdentityModel</a></li>
         <li><a
-                href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/Resiliency-on-metadata-refresh">Resiliency on metadata refresh</a></li>
+                href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/Resilience-on-metadata-refresh">Resiliency on metadata refresh</a></li>
     </ul>
 </details>
 <details>
