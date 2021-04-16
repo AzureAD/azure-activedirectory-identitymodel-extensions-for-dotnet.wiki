@@ -50,6 +50,6 @@ Ensure that `JwtBearerOptions.RefreshOnIssuerKeyNotFound` is set to true, and th
 
 ## ASP.NET/ OWIN
 _Note: ASP.NET/OWIN is in maintenance mode._ 
-**Recommended:** Use latest Wilson (6.10.0+) and manually ensure that you follow the guidelines above.
+**Recommended:** Use latest Wilson (6.10.2+) and manually ensure that you follow the guidelines above.
 
 OWIN has an automatic 24 hour refresh interval for the `OpenIdConnectConfiguration`. This refresh will only be triggered if a request is received after the 24 hour time span has passed. As far as we know, there is no way to change this value or trigger a refresh early, aside from restarting the application.
