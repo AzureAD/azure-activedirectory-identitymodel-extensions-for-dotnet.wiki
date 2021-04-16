@@ -22,7 +22,9 @@ if (result.Exception != null && result.Exception is SecurityTokenSignatureKeyNot
   config = await configManager.GetConfigurationAsync().ConfigureAwait(false);
   validationParameters = new TokenValidationParameters()
   {
+    …
     IssuerSigningKeys = config.SigningKeys,
+    …
   };
 // attempt to validate token again after refresh
   result = Handler.ValidateToken(jwtToken, validationParameters);
