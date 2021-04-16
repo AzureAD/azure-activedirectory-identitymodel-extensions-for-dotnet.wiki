@@ -1,7 +1,7 @@
 This document highlights the best practices for refreshing stale metadata across ASP.NET Core, ASP.NET FW, and Microsoft.IdentityModel. 
 
 ## Microsoft.IdentityModel
-**Recommended:** Use latest version 6.10.0+ and follow the metadata guidance.
+**Recommended:** Use latest version 6.10.2+ and follow the metadata guidance.
 
 Code Sample:
 ```csharp
@@ -34,7 +34,7 @@ if (result.Exception != null && result.Exception is SecurityTokenSignatureKeyNot
 ```
 
 ## ASP.NET Core
-**Recommended:** Use latest Wilson (6.10.0+) and manually ensure that you follow the guidelines above.
+**Recommended:** Use latest Wilson (6.10.2+) and manually ensure that you follow the guidelines above.
 
 Ensure that `JwtBearerOptions.RefreshOnIssuerKeyNotFound` is set to true, and that you are using the latest Microsoft.IdentityModel.* library. This should be enabled by default. All 1p should use SAL with asp.net core.
  
