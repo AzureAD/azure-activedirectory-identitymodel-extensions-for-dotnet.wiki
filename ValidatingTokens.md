@@ -55,5 +55,5 @@ tokenValidationParameters.LifetimeValidator = CustomLifetimeValidator;
 
 ```
 
-NOTE: If a validation delegate is provided, it is responsible for ALL validation involving the property in question.
-The library will NOT do any additional checks.
+IMPORTANT: If a validation delegate is provided, it is responsible for ALL validation involving the property in question.
+The library will NOT do any additional checks. This also means throwing an exception if the validation should fail.
