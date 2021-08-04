@@ -20,9 +20,27 @@ Validator | Description
 
 In addition to these validators, there are protocol specific validation rules. For example, OpenIdConnect requires the audience (‘aud’) claim to exist. See:[Microsoft.IdentityModel.Protocols.OpenIdConnect/OpenIdConnectProtocolValidator.cs#L382](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/master/src/Microsoft.IdentityModel.Protocols.OpenIdConnect/OpenIdConnectProtocolValidator.cs#L382)
 
+### JsonWebTokenHandler
+Pattern for using the JsonWebTokenHandler
+
+```c#
+var jsonWebTokenHandler = new JsonWebTokenHandler();
+var tokenValidationResult = jsonWebTokenHandler.ValidateToken(token, validationParameters);
+if (!tokenValidationResult.Isvalid)
+{
+   // Handle each exception which tokenValidationResult can contain as appropriate for your service
+   // Your service might need to respond with a http response instead of an exception.
+   throw tokenValidationResult.Exception;
+}
+```
+
 ### Custom validators
 
 The `TokenValidationParameters` class gives you the option of providing validation delegates for a variety of properties on the token. By implementing the validation delegate and setting it on the TokenValidationParameters, you can add in custom validation logic (e.g. custom lifetime validation).
+
+# Important
+> * If writing custom validators you are responsible for ensuring the code fails correctly!
+> * You should always ensure that you do proper negative testing. Failing to properly validate a token means you will potentially allow people into your service which are not intended to have access.
 
 The validation delegates present on `TokenValidationParameters` are:
 
@@ -55,5 +73,6 @@ tokenValidationParameters.LifetimeValidator = CustomLifetimeValidator;
 
 ```
 
-IMPORTANT: If a validation delegate is provided, it is responsible for ALL validation involving the property in question.
+# IMPORTANT: 
+If a validation delegate is provided, it is responsible for ALL validation involving the property in question.
 The library will NOT do any additional checks. This also means throwing an exception if the validation should fail.
