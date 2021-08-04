@@ -36,7 +36,7 @@ if (!tokenValidationResult.IsValid)
 ```
 **NOTE:** If you are migrating from JwtSecurityTokenHandler, JsonWebTokenHandler does not use exceptions to raise validation issues, the IsValid property must be checked instead. Failure to do so will result in gaps that will compromise the security of your service.
 
-#### Unit test and or E2E testing 
+#### Negative testing with unit test and/or E2E testing 
 
 The TokenValidationResult.Exception property contains the actual exception. Your code should ensure the following tests are performed by either unit tests or integration tests which runs part of your build and release pipeline.
 
