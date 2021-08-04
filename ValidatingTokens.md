@@ -32,7 +32,31 @@ if (!tokenValidationResult.Isvalid)
    // Your service might need to respond with a http response instead of an exception.
    throw tokenValidationResult.Exception;
 }
+
 ```
+
+#### Unit test and or E2E testing 
+
+The TokenValidationResult.Exception property contains the actual exception. Your code should ensure the following tests are performed by either unit tests or integration tests which runs part of your build and release pipeline.
+
+You must demonstrate that your code will fail with an Access Denied for the following exceptions, not for JsonWebTokenHandler that would be the exception property of the TokenValidationResult.
+
+```c#
+The simplest test to perform is:
+* SecurityTokenInvalidSignatureException (Signature validation failed)
+
+Additionally your tests should also cover these tests below:
+* SecurityTokenExpiredException (Token expired)
+* SecurityTokenInvalidAudienceException (Audience validation failed)
+* SecurityTokenInvalidIssuerException (Issuer validation failed)
+* SecurityTokenSignatureKeyNotFoundException (There is no key in metadata available to validate the token)
+
+```
+
+There are many more checks to do but these are the minimum to ensure you have negative testing for.
+
+Note: SecurityTokenValidationException is the base exception
+
 
 ### Custom validators
 
