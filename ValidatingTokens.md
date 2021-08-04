@@ -26,7 +26,7 @@ Pattern for using the JsonWebTokenHandler
 ```c#
 var jsonWebTokenHandler = new JsonWebTokenHandler();
 var tokenValidationResult = jsonWebTokenHandler.ValidateToken(token, validationParameters);
-if (!tokenValidationResult.Isvalid)
+if (!tokenValidationResult.IsValid)
 {
    // Handle each exception which tokenValidationResult can contain as appropriate for your service
    // Your service might need to respond with a http response instead of an exception.
@@ -34,6 +34,7 @@ if (!tokenValidationResult.Isvalid)
 }
 
 ```
+**NOTE:** If you are migrating from JwtSecurityTokenHandler, JsonWebTokenHandler does not use exceptions to raise validation issues, the IsValid property must be checked instead. Failure to do so will result in gaps that will compromise the security of your service.
 
 #### Unit test and or E2E testing 
 
