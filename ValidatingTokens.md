@@ -90,7 +90,7 @@ public static bool CustomLifetimeValidator(DateTime? notBefore, DateTime? expire
          return false;
 }
 
-public static string IssuerValidator(string issuer, SecurityToken securityToken, TokenValidationParameters validationParameters)
+public static string CustomIssuerValidator(string issuer, SecurityToken securityToken, TokenValidationParameters validationParameters)
 {
      if (!MyCustomIssuerValidationCheck(issuer))
          throw MySecurityTokenInvalidIssuerException;
@@ -103,8 +103,10 @@ public static string IssuerValidator(string issuer, SecurityToken securityToken,
 
 Setting the validation delegate:
 ```c#
+
 var tokenValidationParameters = new TokenValidationParameters();
 tokenValidationParameters.LifetimeValidator = CustomLifetimeValidator;
+tokenValidationParameters.IssuerValidator = CustomIssuerValidator;
 
 ```
 
