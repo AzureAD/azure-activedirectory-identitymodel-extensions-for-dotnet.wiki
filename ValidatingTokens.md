@@ -89,6 +89,16 @@ public static bool CustomLifetimeValidator(DateTime? notBefore, DateTime? expire
      else (...)
          return false;
 }
+
+public static string IssuerValidator(string issuer, SecurityToken securityToken, TokenValidationParameters validationParameters)
+{
+     if (!MyCustomIssuerValidationCheck(issuer))
+         throw MySecurityTokenInvalidIssuerException;
+
+     ...
+     
+     return issuer;
+}
 ```
 
 Setting the validation delegate:
