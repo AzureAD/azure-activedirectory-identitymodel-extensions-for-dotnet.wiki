@@ -122,8 +122,8 @@ Validation Delegate | Exception Behavior
 --------- | ---------
 `AudienceValidator` | A `SecurityTokenInvalidAudienceException` is thrown if the delegate returns false.
 `AlgorithmValidator` | A `SecurityTokenInvalidAlgorithmException` is thrown if the delegate returns false.
-`IssuerValidator` | **No exception is thrown by default**, the delegate is responsible for returning the issuer to use.  
+`IssuerValidator` | **No exception is thrown by default**, the delegate is responsible for returning the issuer to use.  A `SecurityTokenInvalidIssuerException` should be thrown by the delegate in the failure case.
 `IssuerSigningKeyValidator` | A `SecurityTokenInvalidSigningKeyException` is thrown if the delegate returns false.
 `LifetimeValidator` | A `SecurityTokenInvalidLifetimeException` is thrown if the delegate returns false.
 `TokenReplayValidator` | A `SecurityTokenReplayDetectedException` is thrown if the delegate returns false.
-`TypeValidator` | **No exception is thrown by default**, the delegate is responsible for returning the actual token type.  
+`TypeValidator` | **No exception is thrown by default**, the delegate is responsible for returning the actual token type.  A `SecurityTokenInvalidTypeException` should be thrown by the delegate in the failure case.
