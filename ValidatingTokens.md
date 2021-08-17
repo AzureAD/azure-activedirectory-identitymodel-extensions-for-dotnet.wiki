@@ -16,6 +16,10 @@ Validator | Description
 `ValidateLifetime` | Ensures that the token is still (or already) valid. This is done by checking that the lifetime of the token (notbefore, expires) is in range
 `ValidateTokenReplay` | Ensure the token is not replayed (this is a special case for some onetime use protocols)
  
+Setting _RequireExpirationTime_ or _RequireAudience_ to false on the TokenValidationParameters will allow for tokens which don't meet minimum security recommendations and therefore it is not recommended to do so.
+
+Setting _ValidateAudience_, _ValidateIssuer_, or _ValidateLifetime_ to false disables critical validation checks and will result in an insecure pattern for validation. If the default validation for these fields doesn't suit your scenario, please make use of the respective delegate overrides (_AudienceValidator_, _IssuerValidator_, or _LifetimeValidator_ respectively). See notes on custom validators below, especially regarding the importance of negative testing as overriding the validator means you're disabling default validation and taking full control of--and responsibility for--that aspect of validation.
+
 ### Protocol specific validators
 
 In addition to these validators, there are protocol specific validation rules. For example, OpenIdConnect requires the audience (‘aud’) claim to exist. See:[Microsoft.IdentityModel.Protocols.OpenIdConnect/OpenIdConnectProtocolValidator.cs#L382](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/master/src/Microsoft.IdentityModel.Protocols.OpenIdConnect/OpenIdConnectProtocolValidator.cs#L382)
@@ -112,4 +116,14 @@ tokenValidationParameters.IssuerValidator = CustomIssuerValidator;
 
 # IMPORTANT: 
 If a validation delegate is provided, it is responsible for ALL validation involving the property in question.
-The library will NOT do any additional checks. This also means throwing an exception if the validation should fail.
+The library will NOT do any additional checks. This also means throwing an exception if the validation should fail in some cases:
+
+Validation Delegate | Exception Behavior
+--------- | ---------
+`AudienceValidator` | A `SecurityTokenInvalidAudienceException` is thrown if the delegate returns false.
+`AlgorithmValidator` | A `SecurityTokenInvalidAlgorithmException` is thrown if the delegate returns false.
+`IssuerValidator` | **No exception is thrown by default**, the delegate is responsible for returning the issuer to use.  
+`IssuerSigningKeyValidator` | A `SecurityTokenInvalidSigningKeyException` is thrown if the delegate returns false.
+`LifetimeValidator` | A `SecurityTokenInvalidLifetimeException` is thrown if the delegate returns false.
+`TokenReplayValidator` | A `SecurityTokenReplayDetectedException` is thrown if the delegate returns false.
+`TypeValidator` | **No exception is thrown by default**, the delegate is responsible for returning the actual token type.  
