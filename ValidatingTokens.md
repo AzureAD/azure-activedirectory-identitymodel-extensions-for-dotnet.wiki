@@ -16,9 +16,9 @@ Validator | Description
 `ValidateLifetime` | Ensures that the token is still (or already) valid. This is done by checking that the lifetime of the token (notbefore, expires) is in range
 `ValidateTokenReplay` | Ensure the token is not replayed (this is a special case for some onetime use protocols)
  
-Setting _RequireExpirationTime_ or _RequireAudience_ to false on the TokenValidationParameters will allow for tokens which don't meet minimum security recommendations and therefore it is not recommended to do so.
+Setting `RequireExpirationTime` or `RequireAudience` to false on the TokenValidationParameters will allow for tokens which don't meet minimum security recommendations and therefore it is not recommended to do so. Instead of turning off `RequireExpirationTime`, `LifetimeValidator` can be used to take control of validation in more complex scenarios for token expiry.
 
-Setting _ValidateAudience_, _ValidateIssuer_, or _ValidateLifetime_ to false disables critical validation checks and will result in an insecure pattern for validation. If the default validation for these fields doesn't suit your scenario, please make use of the respective delegate overrides (_AudienceValidator_, _IssuerValidator_, or _LifetimeValidator_ respectively). See notes on custom validators below, especially regarding the importance of negative testing as overriding the validator means you're disabling default validation and taking full control of--and responsibility for--that aspect of validation.
+Setting `ValidateAudience`, `ValidateIssuer`, or `ValidateLifetime` to false disables critical validation checks and will result in an insecure pattern for validation. If the default validation for these fields doesn't suit your scenario, please make use of the respective delegate overrides (`AudienceValidator`, `IssuerValidator`, or `LifetimeValidator` respectively). See notes on custom validators below, especially regarding the importance of negative testing as overriding the validator means you're disabling default validation and taking full control of--and responsibility for--that aspect of validation.
 
 ### Protocol specific validators
 
