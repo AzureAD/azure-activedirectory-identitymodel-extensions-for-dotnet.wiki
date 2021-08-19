@@ -34,7 +34,10 @@ if (!tokenValidationResult.IsValid)
 {
    // Handle each exception which tokenValidationResult can contain as appropriate for your service
    // Your service might need to respond with a http response instead of an exception.
-   throw tokenValidationResult.Exception;
+   if (tokenValidationResult.Exception != null)
+       throw tokenValidationResult.Exception;
+    
+   throw CustomException("");
 }
 
 ```
@@ -42,9 +45,9 @@ if (!tokenValidationResult.IsValid)
 
 ### Negative testing with unit test and/or E2E testing 
 
-The TokenValidationResult.Exception property contains the actual exception. Your code should ensure the following tests are performed by either unit tests or integration tests which runs part of your build and release pipeline.
+The TokenValidationResult.Exception property contains the actual exception, if one was generated. Your code should ensure the following tests are performed by either unit tests or integration tests which runs part of your build and release pipeline.
 
-You must demonstrate that your code will fail with an Access Denied for the following exceptions, not for JsonWebTokenHandler that would be the exception property of the TokenValidationResult.
+You must demonstrate that your application will fault for the following scenarios when using the JsonWebTokenHandler.ValidateToken by checking the exception property of the TokenValidationResult.
 
 ```c#
 The simplest test to perform is:
