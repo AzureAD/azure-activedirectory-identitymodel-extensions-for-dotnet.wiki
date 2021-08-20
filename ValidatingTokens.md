@@ -119,7 +119,7 @@ tokenValidationParameters.IssuerValidator = CustomIssuerValidator;
 
 # IMPORTANT: 
 If a validation delegate is provided, it is responsible for ALL validation involving the property in question.
-The library will NOT do any additional checks. This also means throwing an exception if the validation should fail in some cases:
+The library will NOT perform any additional checks. This also means throwing an exception if the validation should fail in some cases:
 
 Validation Delegate | Exception Behavior
 --------- | ---------
