@@ -11,6 +11,8 @@
     * Ensure Exceptions thrown are the same between releases.
     * Extensibility (virtuals, delegates) are called consistently.
     * Naming and ordering of parameters does not change.
+5. Minimize unit test time
+    * Test run time is limited to 20 minutes on builds; it will fail and timeout after this set amount of time has passed.
 
 ### Testing Framework
 
