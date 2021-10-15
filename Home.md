@@ -2,7 +2,9 @@
 
 ### Getting started
 
-This repository, Identity Model Extensions contains the source code for 8 NuGet packages:
+This repository, Identity Model Extensions contains the source code for 12 NuGet packages:
+
+![image](https://user-images.githubusercontent.com/13203188/137563425-923b299c-ec3d-43b1-816f-7de81f5b6ec1.png)
 
 NuGet package | Description | Reference doc
 ------------- | ----------- | -------------
@@ -16,6 +18,8 @@ NuGet package | Description | Reference doc
 [System.IdentityModel.Tokens.Jwt](https://www.nuget.org/packages/System.IdentityModel.Tokens.Jwt) | Includes types that provide support for creating, serializing and [validating](ValidatingTokens) JSON Web Tokens. | [api](https://docs.microsoft.com/en-us/dotnet/api/system.identitymodel.tokens?view=netframework-4.7.2)
 [Microsoft.IdentityModel.JsonWebTokens](https://www.nuget.org/packages/Microsoft.IdentityModel.JsonWebTokens) | Includes types that provide support for creating, serializing and [validating](ValidatingTokens) JSON Web Tokens. This is a newer, faster version of System.IdentityModel.Tokens.Jwt that has additional functionality.| 
 [Microsoft.IdentityModel.KeyVaultExtensions](https://www.nuget.org/packages/Microsoft.IdentityModel.KeyVaultExtensions) | Includes types that provide support for signing and encrypting tokens with Azure Key Vault.| 
+[Microsoft.IdentityModel.ManagedKeyVaultSecurityKey](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/tree/dev/src/Microsoft.IdentityModel.ManagedKeyVaultSecurityKey) | Includes types that provide support for signing and encrypting tokens with Azure Key Vault for applications that are using Managed identities for Azure resources. |
+[Microsoft.IdentityModel.Protocols.SignedHttpRequest.dll](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/tree/dev/src/Microsoft.IdentityModel.Protocols.SignedHttpRequest) | Includes types that provide support for SignedHttpRequest (PoP) protocol. |
 
 ### Samples
 
