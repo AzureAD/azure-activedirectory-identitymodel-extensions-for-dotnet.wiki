@@ -19,7 +19,7 @@ NuGet package | Description | Reference doc
 [Microsoft.IdentityModel.JsonWebTokens](https://www.nuget.org/packages/Microsoft.IdentityModel.JsonWebTokens) | Includes types that provide support for creating, serializing and [validating](ValidatingTokens) JSON Web Tokens. This is a newer, faster version of System.IdentityModel.Tokens.Jwt that has additional functionality.| 
 [Microsoft.IdentityModel.KeyVaultExtensions](https://www.nuget.org/packages/Microsoft.IdentityModel.KeyVaultExtensions) | Includes types that provide support for signing and encrypting tokens with Azure Key Vault.| 
 [Microsoft.IdentityModel.ManagedKeyVaultSecurityKey](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/tree/dev/src/Microsoft.IdentityModel.ManagedKeyVaultSecurityKey) | Includes types that provide support for signing and encrypting tokens with Azure Key Vault for applications that are using Managed identities for Azure resources. |
-[Microsoft.IdentityModel.Protocols.SignedHttpRequest.dll](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/tree/dev/src/Microsoft.IdentityModel.Protocols.SignedHttpRequest) | Includes types that provide support for SignedHttpRequest (PoP) protocol. |
+[Microsoft.IdentityModel.Protocols.SignedHttpRequest](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/tree/dev/src/Microsoft.IdentityModel.Protocols.SignedHttpRequest) | Includes types that provide support for SignedHttpRequest (PoP) protocol. |
 
 ### Samples
 
