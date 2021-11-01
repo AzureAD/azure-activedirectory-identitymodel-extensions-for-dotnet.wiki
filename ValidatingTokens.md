@@ -139,4 +139,29 @@ If you received this error message
 
 you will want to first enable PII to see the values removed from the message. Please enable PII logs to see them. See https://aka.ms/IdentityModel/PII for details on enabling PII logs.
 
-To resolve the issue, make sure the correct issuer is specified in the `ValidIssuer` or `ValidIssuers` property of `TokenValidationParameters`. The issuer is checked based on one value coming from the OIDC document, based on the provided authority in the configuration, and the other value is coming from the token.
+To resolve the issue, make sure the correct issuer is specified in the `ValidIssuer` or `ValidIssuers` or `IssuerValidator` property of `TokenValidationParameters`. The issuer is checked based on one value coming from the OIDC document, based on the provided authority in the configuration, and the other value is coming from the token.
+
+## AadIssuerValidator
+
+For instance, in ASP.NET Core:
+
+```csharp
+// For a web app
+services.Configure<OpenIdConnectOptions>(OpenIdConnectDefaults.AuthenticationScheme,
+      options =>
+      {
+           options.TokenValidationParameters.IssuerValidator = AadIssuerValidator.GetAadIssuerValidator(
+                   options.Authority,
+                   options.Backchannel).Validate;
+      });
+```
+
+```csharp
+// For a web API: 
+services.Configure<OpenIdConnectOptions>(JwtBearerDefaults.AuthenticationScheme,
+      options =>
+      {
+           options.TokenValidationParameters.IssuerValidator = AadIssuerValidator.GetAadIssuerValidator(
+                   options.Authority).Validate;
+      });
+```
