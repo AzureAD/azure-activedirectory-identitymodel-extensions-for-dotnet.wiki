@@ -73,6 +73,7 @@ The `TokenValidationParameters` class gives you the option of providing validati
 # Important
 > * If writing custom validators you are responsible for ensuring the code fails correctly!
 > * You should always ensure that you do proper negative testing. Failing to properly validate a token means you will potentially allow people into your service which are not intended to have access.
+> * Custom validators should be careful not to trust data which has not been validated, there are known claims misuse attacks which can be a vector for command injection that creators of custom validators are taking on board. [See this example with 'kid' based command injection.](https://blog.pentesteracademy.com/hacking-jwt-tokens-kid-claim-misuse-command-injection-e7f5b9def146)
 
 The validation delegates present on `TokenValidationParameters` are:
 
