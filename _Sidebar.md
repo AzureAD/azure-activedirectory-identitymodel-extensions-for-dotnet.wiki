@@ -69,3 +69,10 @@
       </li>
     </ul>
 </details>
+<details>
+    <summary>Known Issues and Workarounds</summary>
+    <ul>
+        <li><a
+                href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/SecurityTokenInvalidSignatureException">DateTimeOffset.UtcNow.DateTime results in local time.</a>
+        </li>
+</details>
