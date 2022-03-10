@@ -73,6 +73,6 @@
     <summary>Known Issues and Workarounds</summary>
     <ul>
         <li><a
-                href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/SecurityTokenInvalidSignatureException">DateTimeOffset.UtcNow.DateTime results in local time.</a>
+                href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/DateTimeOffset.UtcNow.DateTime.Kind-==-DateTimeKind.Unspecified">DateTimeOffset.UtcNow.DateTime results in local time.</a>
         </li>
 </details>
