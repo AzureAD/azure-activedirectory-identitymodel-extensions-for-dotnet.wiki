@@ -1,4 +1,5 @@
 **When using DateTimeOffset.**
+
 Consider the following code:
 ```cs
 JwtSecurityToken jwtSecurityToken = new JwtSecurityToken(expires: DateTimeOffset.UtcNow.DateTime.AddMinutes(15));
@@ -9,7 +10,9 @@ Internally
 EpochTime.GetIntDate(DateTime);
 ```
 will get called where DateTime.ToUniversalTime() will be called and the UTC time will be changed.
+
 Most likely this is not what the use wants.
+
 The following will work as expected.
 ```cs
 JwtSecurityToken jwtSecurityToken = new JwtSecurityToken(expires: DateTimeOffset.DateTime.AddMinutes(15));
