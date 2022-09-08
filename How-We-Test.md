@@ -81,7 +81,7 @@ public class TestStubTheoryData : TheoryDataBase
 
 1. Obtain a CompareContext calling TestUtilities.WriteHeader. This will print a nice string for the test run and assist with debugging when it fails.
 2. In a try - catch call ExpectedException.ProcessNoException - ProcessException, passing CompareContext.
-3. Use IdentityComparer to check expected values, passing CompareContex.
+3. Use IdentityComparer to check expected values, passing CompareContext.
 4. Finish by calling TestUtilities.AssertFailIfErrors, passing CompareContext.
 5. When setting TheoryDataBase.TestId, do not use spaces, underscores, dashes, periods. This is so that within the VisualStudio test explorer window, you can double click the TestId and copy to the clipboard.
 6. Always have the test take a single parameter derived from TheoryDataBase, that way a conditional break point can be set to: theoryData.TestId == "copied from clipboard".
