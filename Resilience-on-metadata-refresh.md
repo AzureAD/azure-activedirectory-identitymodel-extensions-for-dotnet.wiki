@@ -5,32 +5,17 @@ This document highlights the best practices for refreshing stale metadata across
 
 Code Sample:
 ```csharp
-ConfigurationManager<OpenIdConnectConfiguration> configManager = 
-  new ConfigurationManager<OpenIdConnectConfiguration>("http://someaddress.com", 
-                                                       new OpenIdConnectConfigurationRetriever());
-OpenIdConnectConfiguration config = await configManager.GetConfigurationAsync().ConfigureAwait(false);
+ConfigurationManager<OpenIdConnectConfiguration> configManager = ConfigurationManager<OpenIdConnectConfiguration> configManager = new ConfigurationManager<OpenIdConnectConfiguration>("http://{metadataAddress}}", new OpenIdConnectConfigurationRetriever(), new OpenIdConnectConfigurationValidator());
+
 TokenValidationParameters validationParameters = new TokenValidationParameters()
 {
   …
-  IssuerSigningKeys = config.SigningKeys;
+  ConfigurationManager = configManager;
   …
 }
 
 JsonWebTokenHandler tokenHandler = new JsonWebTokenHandler();
 result = Handler.ValidateToken(jwtToken, validationParameters);
-if (result.Exception != null && result.Exception is SecurityTokenSignatureKeyNotFoundException)
-{
-  configManager.RequestRefresh();
-  config = await configManager.GetConfigurationAsync().ConfigureAwait(false);
-  validationParameters = new TokenValidationParameters()
-  {
-    …
-    IssuerSigningKeys = config.SigningKeys,
-    …
-  };
-  // attempt to validate token again after refresh
-  result = Handler.ValidateToken(jwtToken, validationParameters);
-}
 ```
 
 ## ASP.NET Core
