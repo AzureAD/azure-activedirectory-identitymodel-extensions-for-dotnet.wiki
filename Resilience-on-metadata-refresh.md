@@ -19,19 +19,10 @@ result = Handler.ValidateToken(jwtToken, validationParameters);
 ```
 
 ## ASP.NET Core
-**Recommended:** Use latest Wilson (6.10.2+) and manually ensure that you follow the guidelines above.
+**Required:** Use the latest Wilson and manually ensure that you follow the guidelines above.
+**Recommended:** Use SAL which works with asp.net core.
 
-Ensure that `JwtBearerOptions.RefreshOnIssuerKeyNotFound` is set to true, and that you are using the latest Microsoft.IdentityModel.* library. This should be enabled by default. All 1p should use SAL with asp.net core.
- 
-```csharp
-  services.Configure<JwtBearerOptions>(AzureADDefaults.JwtBearerAuthenticationScheme, options =>
-  {
-	…
-	// shouldn’t be necessary as it’s true by default
-	options.RefreshOnIssuerKeyNotFound = true;
-	…
-   };
-```
+Ensure that you are using the latest Microsoft.IdentityModel.* library. This should be enabled by default. All 1p should use SAL with asp.net core.
 
 ## ASP.NET/ OWIN
 _Note: ASP.NET/OWIN is in maintenance mode._ 
