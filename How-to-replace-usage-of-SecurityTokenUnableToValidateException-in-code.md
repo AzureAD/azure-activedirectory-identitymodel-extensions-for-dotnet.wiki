@@ -1,4 +1,4 @@
-`SecurityTokenUnableToValidateException` is no longer getting thrown by `Microsoft.IdentityModel`/Wilson. In the 7.* major release of Wilson this exception type will be removed completely.
+Beginning with [6.28.0](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/releases/tag/6.28.0),  `SecurityTokenUnableToValidateException` is no longer getting thrown by `Microsoft.IdentityModel`/Wilson. In the 7.* major release of Wilson this exception type will be removed completely.
 
 Callers of Wilson should be sure to handle `SecurityTokenValidationException`s individually, or at the very least, handle all exception types of `SecurityTokenValidationException`.
 
