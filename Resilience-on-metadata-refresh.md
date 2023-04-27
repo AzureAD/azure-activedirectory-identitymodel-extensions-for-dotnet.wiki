@@ -5,7 +5,7 @@ This document highlights the best practices for refreshing stale metadata across
 
 Code Sample:
 ```csharp
-ConfigurationManager<OpenIdConnectConfiguration> configManager = ConfigurationManager<OpenIdConnectConfiguration> configManager = new ConfigurationManager<OpenIdConnectConfiguration>("http://{metadataAddress}}", new OpenIdConnectConfigurationRetriever(), new OpenIdConnectConfigurationValidator());
+ConfigurationManager<OpenIdConnectConfiguration> configManager = new ConfigurationManager<OpenIdConnectConfiguration>("http://{metadataAddress}}", new OpenIdConnectConfigurationRetriever(), new OpenIdConnectConfigurationValidator());
 
 TokenValidationParameters validationParameters = new TokenValidationParameters()
 {
