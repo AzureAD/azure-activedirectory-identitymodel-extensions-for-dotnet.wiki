@@ -138,7 +138,7 @@ If you received this error message
 
 `IDX10205: Issuer validation failed because the actual issuer didn't match the valid issuer(s). Issuer: 'System.String (value removed)'. Did not match: validationParameters.ValidIssuer: 'System.String (value removed)' or validationParameters.ValidIssuers: 'System.String (value removed)'`
 
-you will want to first enable PII to see the values removed from the message. Please enable PII logs to see them. See https://aka.ms/IdentityModel/PII for details on enabling PII logs.
+you will want to first enable PII to see the values removed from the message. Please enable PII logs to see them. See https://aka.ms/IdentityModel/PII for details on enabling PII logs. **NOTE**: this is only required for older versions of the library, newer versions will display this info without requiring PII to be enabled as the issuer is not considered PII.
 
 To resolve the issue, make sure the correct issuer is specified in the `ValidIssuer` or `ValidIssuers` or `IssuerValidator` property of `TokenValidationParameters`. The issuer is checked based on one value coming from the OIDC document, based on the provided authority in the configuration, and the other value is coming from the token.
 
