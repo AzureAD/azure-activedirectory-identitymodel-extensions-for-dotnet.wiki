@@ -10,9 +10,9 @@ SignedHttpRequest was released as another IdentityModel assembly (Microsoft.Iden
 
 ## How to use it
 
-The following sample shows how to use `SignedHttpRequest` in an ASP.NET Core Web API: [4.-Console-app-calls-web-API-with-PoP](https://github.com/Azure-Samples/active-directory-dotnet-native-aspnetcore-v2/tree/dev/4.-Console-app-calls-web-API-with-PoP)
+The following sample shows how to use `SignedHttpRequest` in an ASP.NET Core Web API: [4.-Console-app-calls-web-API-with-PoP](https://github.com/Azure-Samples/active-directory-dotnet-native-aspnetcore-v2/tree/master/4.-Console-app-calls-web-API-with-PoP)
 
-If features a .NET Console application (using MSAL.NET to acquire a Pop token) calling an ASP.NET Core protected Web API using SignedHttpRequest to validate the Pop token. The code of interest is under [SignedHttpRequest](https://github.com/Azure-Samples/active-directory-dotnet-native-aspnetcore-v2/tree/master/4.-Console-app-calls-web-API-with-PoP/Microsoft.Identity.Web.Future/SignedHttpRequest), in particular in [SignedHttpRequestAuthenticationHandler.cs](https://github.com/Azure-Samples/active-directory-dotnet-native-aspnetcore-v2/blob/dev/4.-Console-app-calls-web-API-with-PoP/Microsoft.Identity.Web.Future/SignedHttpRequest/SignedHttpRequestAuthenticationHandler.cs)
+If features a .NET Console application (using MSAL.NET to acquire a Pop token) calling an ASP.NET Core protected Web API using SignedHttpRequest to validate the Pop token. The code of interest is under [SignedHttpRequest](https://github.com/Azure-Samples/active-directory-dotnetcore-daemon-v2/tree/master/4-Call-OwnApi-Pop/Microsoft.Identity.Web.Future/SignedHttpRequest), in particular in [SignedHttpRequestAuthenticationHandler.cs](https://github.com/Azure-Samples/active-directory-dotnetcore-daemon-v2/blob/master/4-Call-OwnApi-Pop/Microsoft.Identity.Web.Future/SignedHttpRequest/SignedHttpRequestAuthenticationHandler.cs)
 
 ## Common Issues
 
