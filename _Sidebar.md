@@ -77,9 +77,9 @@
         </li>
 </details>
 <details>
-    <summary>Breaking changes in 7x</summary>
+    <summary>IdentityModel 7x</summary>
     <ul>
         <li><a
-                href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/IdentityModel-7x-breaking-changes">Breaking changes in 7x.</a>
+                href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/IdentityModel-7x">IdentityModel 7x.</a>
         </li>
 </details>
