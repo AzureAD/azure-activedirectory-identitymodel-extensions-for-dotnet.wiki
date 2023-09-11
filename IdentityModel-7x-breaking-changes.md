@@ -10,7 +10,6 @@ Working closely with Stephen Toub and the .NET perf army, we were able to make c
 
 #### Initial perf assessments with .NET7 _and_ System.IdentityModel.Tokens.JWT 6.31.0 compared to .NET8 _and_ IdentityModel 7.0.0 using `JsonWebTokenHandler`
 
-_Efficiency = RPS / CPU_
 CPU|1 token|10 tokens|100 tokens|1000 tokens|10000 tokens
 --|--|--|--|--|--|
 .NET7|51|91|100|100|100
@@ -21,6 +20,7 @@ RPS|1 token|10 tokens|100 tokens|1000 tokens|10000 tokens
 .NET7|565.54|554.54|131|15.01|1.9
 .NET8|569.34|562.94|193.52|22.32|2.38
 
+_Efficiency = RPS / CPU_
 Efficiency|1 token|10 tokens|100 tokens|1000 tokens|10000 tokens
 --|--|--|--|--|--|
 .NET7|11.089|6.094|1.310|0.150|0.019
