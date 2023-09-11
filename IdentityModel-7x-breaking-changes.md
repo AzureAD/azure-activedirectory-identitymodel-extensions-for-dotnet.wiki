@@ -27,6 +27,8 @@ Efficiency|1 token|10 tokens|100 tokens|1000 tokens|10000 tokens
 .NET8|13.556|8.042|1.935|0.223|0.024
 
 _Throughput = Processed MBytes / 60_
+
+The throughput measures how many bytes are received in the client per second
 Throughput MB/sec|1 token|10 tokens|100 tokens|1000 tokens|10000 tokens
 --|--|--|--|--|--|
 .NET7|107.31|102.86|22.77|2.63|0.287
