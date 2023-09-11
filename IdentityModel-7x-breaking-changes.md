@@ -4,6 +4,36 @@ Introducing IdentityModel 7.x: A more performant & AOT compatible auth library
 
 We are excited to announce the release of IdentityModel 7.0.0, a major update to our popular .NET auth validation library. This new version introduces several improvements related to serialization and consistency in the API, which will provide a better user experience for developers, as well as full AOT compatibility on .NET, and huge perf improvements compared to 6x.
 
+### Performance improvements
+
+Working closely with Stephen Toub and the .NET perf army, we were able to make considerable perf improvements for IdentityModel 7, building on RSA crypto improvements already in .NET8.
+
+#### Initial perf assessments with .NET7 _and_ System.IdentityModel.Tokens.JWT 6.31.0 compared to .NET8 _and_ IdentityModel 7.0.0 using `JsonWebTokenHandler`
+
+_Efficiency = RPS / CPU_
+CPU|1 token|10 tokens|100 tokens|1000 tokens|10000 tokens
+--|--|--|--|--|--|
+.NET7|51|91|100|100|100
+.NET8|42|70|100|100|100
+
+RPS|1 token|10 tokens|100 tokens|1000 tokens|10000 tokens
+--|--|--|--|--|--|
+.NET7|565.54|554.54|131|15.01|1.9
+.NET8|569.34|562.94|193.52|22.32|2.38
+
+Efficiency|1 token|10 tokens|100 tokens|1000 tokens|10000 tokens
+--|--|--|--|--|--|
+.NET7|11.089|6.094|1.310|0.150|0.019
+.NET8|13.556|8.042|1.935|0.223|0.024
+
+_Throughput = Processed MBytes / 60_
+Throughput MB/sec|1 token|10 tokens|100 tokens|1000 tokens|10000 tokens
+--|--|--|--|--|--|
+.NET7|107.31|102.86|22.77|2.63|0.287
+.NET8|106.72|105.1|34.28|4.08|0.429
+
+We are excited to deliver these perf improvements, as well as full AOT compatibility. Updating your service to .NET8 and IdentityModel 7x means your service benefits from meaningful improvements reflected in COGs, throughput, and latency.
+
 ### Serialization Issues
 
 One of the main improvements in IdentityModel 7.x is related to serialization issues. Previously, IdentityModel used Newtonsoft for JSON serialization, but now it uses `System.Text.Json`. While this change provides better performance and AOT compatibility with .NET, it also means that there may be some subtle differences in serialization that users need to be aware of.
@@ -17,6 +47,10 @@ Additionally, when JSON is being deserialized into an object and the property na
 Another improvement in IdentityModel 7.x is related to consistency in the API. Specifically, we have made changes to how unknown properties are handled during deserialization to provide a more consistent user experience. Previously, when unknown properties were encountered during deserialization, they were stored in internal objects. However, in the new version, complex unknown types are exposed as `JsonElement` that can be examined for the underlying type.
 
 We have also removed setters on properties with collections to follow best practices and present a consistent API. While this may result in some differences in behavior for users who use different serialization logic, we believe that it is an important step towards providing a more consistent user experience.
+
+### Breaking changes
+
+IdentityModel no longer supports [.NET framework 4.5.2](https://devblogs.microsoft.com/dotnet/net-framework-4-5-2-4-6-4-6-1-will-reach-end-of-support-on-april-26-2022/), which reached end of support on April 24, 2022. It's recommended to migrate to [.NET 8](https://learn.microsoft.com/en-us/dotnet/architecture/porting-existing-aspnet-apps/summary), which has considerable perf improvements compared to [.NET 7](https://devblogs.microsoft.com/dotnet/performance_improvements_in_net_7/), Stephen Toub's .NET 8 perf blog is coming soon. Dropping .NET 452 allowed IdentityModel to be fully Ahead of Time (AOT) compatible.
 
 ### Migrating to IdentityModel 7.x
 
