@@ -48,16 +48,15 @@ Another improvement in IdentityModel 7.x is related to consistency in the API. S
 
 We have also removed setters on properties with collections to follow best practices and present a consistent API. While this may result in some differences in behavior for users who use different serialization logic, we believe that it is an important step towards providing a more consistent user experience.
 
+## Migrating to IdentityModel 7.x
+
+If you are currently using IdentityModel, you may need to make some changes to migrate to version 7.x. Specifically, you should be aware of the following breaking changes:
+
 ### Breaking changes
 
 IdentityModel no longer supports [.NET framework 4.5.2](https://devblogs.microsoft.com/dotnet/net-framework-4-5-2-4-6-4-6-1-will-reach-end-of-support-on-april-26-2022/), which reached end of support on April 24, 2022. It's recommended to migrate to [.NET 8](https://learn.microsoft.com/en-us/dotnet/architecture/porting-existing-aspnet-apps/summary), which has considerable perf improvements compared to [.NET 7](https://devblogs.microsoft.com/dotnet/performance_improvements_in_net_7/), Stephen Toub's .NET 8 perf blog is coming soon. Dropping .NET 452 allowed IdentityModel to be fully Ahead of Time (AOT) compatible.
 
-### Migrating to IdentityModel 7.x
-
-If you are currently using IdentityModel, you may need to make some changes to migrate to version 7.x. Specifically, you should be aware of the following breaking changes:
-//TODO
-
-
-### Sync over Async
+- Sync over Async
+`ValidateToken` was a sync method calling an async method, which can lead to [threadpool starvation when on the hot path](https://devblogs.microsoft.com/pfxteam/should-i-expose-synchronous-wrappers-for-asynchronous-methods/).
 
 ### Year2038 Bug
