@@ -75,3 +75,7 @@ Huge thank you to our colleagues in DevDiv, @stephentoub, @davidfowl, @eerhardt,
 Huge thank you to our community members, @kevinchalet, @Cyberboss, @cakescience, @brockallen, @leastprivilege, and @josephdecock, who gave feedback early on with previews 1-5 which enabled us to catch regressions quickly and ensure the breaking changes were as minimal as possible. 
 
 Finally, thanks to our dev team, @brentschmaltz, @keegan-caruso, @westin-m, our lead @jennyf19, and our PM, @jmprieur, for delivering on these improvements. We are looking forward to delivering more value across our suite of Microsoft auth SDKs.
+
+### Questions, feedback, comments?
+
+Please join the [discussion on IdentityModel 7](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/discussions/2092) or open an issue in the repo.
