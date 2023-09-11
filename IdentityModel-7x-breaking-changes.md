@@ -1,10 +1,10 @@
-## IdentityModel 7x
+# IdentityModel 7x
 
 Introducing IdentityModel 7.x: A more performant & AOT compatible auth library
 
 We are excited to announce the release of IdentityModel 7.0.0, a major update to our popular .NET auth validation library. This new version introduces several improvements related to serialization and consistency in the API, which will provide a better user experience for developers, as well as full AOT compatibility on .NET, and huge perf improvements compared to 6x.
 
-### Performance improvements
+## Performance improvements
 
 Working closely with Stephen Toub and the .NET perf army, we were able to make considerable perf improvements for IdentityModel 7, building on RSA crypto improvements already in .NET8.
 
@@ -36,6 +36,7 @@ Throughput MB/sec|1 token|10 tokens|100 tokens|1000 tokens|10000 tokens
 
 We are excited to deliver these perf improvements, as well as full AOT compatibility. Updating your service to .NET8 and IdentityModel 7x means your service benefits from meaningful improvements reflected in COGs, throughput, and latency.
 
+## Changes in 7x
 ### Serialization Issues
 
 One of the main improvements in IdentityModel 7.x is related to serialization issues. Previously, IdentityModel used Newtonsoft for JSON serialization, but now it uses `System.Text.Json`. While this change provides better performance and AOT compatibility with .NET, it also means that there may be some subtle differences in serialization that users need to be aware of.
@@ -46,7 +47,7 @@ Additionally, when JSON is being deserialized into an object and the property na
 
 ### Consistency in the API
 
-Another improvement in IdentityModel 7.x is related to consistency in the API. Specifically, we have made changes to how unknown properties are handled during deserialization to provide a more consistent user experience. Previously, when unknown properties were encountered during deserialization, they were stored in internal objects. However, in the new version, complex unknown types are exposed as `JsonElement` that can be examined for the underlying type.
+Another improvement in IdentityModel 7.x is related to consistency in the API. Specifically, we have made changes to how unknown properties are handled during deserialization to provide a more consistent user experience. Previously, when unknown properties were encountered during deserialization, they were stored in internal objects. However, in the new version, complex unknown types are exposed as `JsonElement` that you can examine for the underlying type.
 
 We have also removed setters on properties with collections to follow best practices and present a consistent API. While this may result in some differences in behavior for users who use different serialization logic, we believe that it is an important step towards providing a more consistent user experience.
 
@@ -62,6 +63,10 @@ IdentityModel no longer supports [.NET framework 4.5.2](https://devblogs.microso
 
 - `ValidateToken` was a sync method calling an async method, which can lead to [threadpool starvation when on the hot path](https://devblogs.microsoft.com/pfxteam/should-i-expose-synchronous-wrappers-for-asynchronous-methods/), this method has been deprecated, please use `ValidateTokenAsync` instead. See issue [#2253](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/issues/2253) for details.
 
-#### Fix Year2038 Bug
+#### Fixed Year2038 Bug
 
 - `JwtPayload.Exp`, `.Iat`, `.Nbf` was returning values as `int` which does not handle dates after Tue, 19 Jan 2038 03:14:07 GMT. These are marked as obsolete and new methods return a long instead, please use `public long? Expiration` and `public long? NotBefore` instead. See issue [#2266](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/issues/2266) for details.
+
+## Thank you to the community and our partners
+
+Bringing you a more performant IdentityModel with full AOT compatibility in .NET 8 has been a team effort on many fronts. Huge thank you to our colleagues in DevDiv, @stephentoub, @davidfowl, @eerhardt, @Tratcher, @halter73, @BrennanConroy, and @captainsafia. Huge thank you to our partners, @kevinchalet, @Cyberboss, @cakescience, @brockallen, @leastprivilege, and @josephdecock, who gave feedback early on with previews 1-5 which enabled us to catch regressions quickly and ensure the breaking changes were as minimal as possible. Finally, thanks to our dev team, @brentschmaltz, @keegan-caruso, @westin-m, our lead @jennyf19, and our PM, @jmprieur, for delivering on these improvements. We are looking forward to delivering more value across our suite of Microsoft auth SDKs.
