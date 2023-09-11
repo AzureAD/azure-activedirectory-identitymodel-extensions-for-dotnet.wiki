@@ -58,7 +58,10 @@ If you are currently using IdentityModel, you may need to make some changes to m
 
 IdentityModel no longer supports [.NET framework 4.5.2](https://devblogs.microsoft.com/dotnet/net-framework-4-5-2-4-6-4-6-1-will-reach-end-of-support-on-april-26-2022/), which reached end of support on April 24, 2022. It's recommended to migrate to [.NET 8](https://learn.microsoft.com/en-us/dotnet/architecture/porting-existing-aspnet-apps/summary), which has considerable perf improvements compared to [.NET 7](https://devblogs.microsoft.com/dotnet/performance_improvements_in_net_7/), Stephen Toub's .NET 8 perf blog is coming soon. Dropping .NET 452 allowed IdentityModel to be fully Ahead of Time (AOT) compatible.
 
-- Sync over Async
-`ValidateToken` was a sync method calling an async method, which can lead to [threadpool starvation when on the hot path](https://devblogs.microsoft.com/pfxteam/should-i-expose-synchronous-wrappers-for-asynchronous-methods/).
+#### Sync over Async
 
-### Year2038 Bug
+- `ValidateToken` was a sync method calling an async method, which can lead to [threadpool starvation when on the hot path](https://devblogs.microsoft.com/pfxteam/should-i-expose-synchronous-wrappers-for-asynchronous-methods/), this method has been deprecated, please use `ValidateTokenAsync` instead. See issue [#2253](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/issues/2253) for details.
+
+#### Fix Year2038 Bug
+
+- `JwtPayload.Exp`, `.Iat`, `.Nbf` was returning values as `int` which does not handle dates after Tue, 19 Jan 2038 03:14:07 GMT. These are marked as obsolete and new methods return a long instead, please use `public long? Expiration` and `public long? NotBefore` instead. See issue [#2266](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/issues/2266) for details.
