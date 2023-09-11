@@ -36,7 +36,7 @@ Throughput MB/sec|1 token|10 tokens|100 tokens|1000 tokens|10000 tokens
 
 We are excited to deliver these perf improvements, as well as full AOT compatibility. Updating your service to .NET8 and IdentityModel 7x means your service benefits from meaningful improvements reflected in COGs, throughput, and latency.
 
-## Changes in 7x
+## Migrating to IdentityModel 7.x (work in progress)
 ### Serialization Issues
 
 One of the main improvements in IdentityModel 7.x is related to serialization issues. Previously, IdentityModel used Newtonsoft for JSON serialization, but now it uses `System.Text.Json`. While this change provides better performance and AOT compatibility with .NET, it also means that there may be some subtle differences in serialization that users need to be aware of.
@@ -51,12 +51,11 @@ Another improvement in IdentityModel 7.x is related to consistency in the API. S
 
 We have also removed setters on properties with collections to follow best practices and present a consistent API. While this may result in some differences in behavior for users who use different serialization logic, we believe that it is an important step towards providing a more consistent user experience.
 
-## Migrating to IdentityModel 7.x
+### Breaking changes
 
 If you are currently using IdentityModel, you may need to make some changes to migrate to version 7.x. Specifically, you should be aware of the following breaking changes:
 
-### Breaking changes
-
+#### Dropping of NET 4.5.2 support
 IdentityModel no longer supports [.NET framework 4.5.2](https://devblogs.microsoft.com/dotnet/net-framework-4-5-2-4-6-4-6-1-will-reach-end-of-support-on-april-26-2022/), which reached end of support on April 24, 2022. It's recommended to migrate to [.NET 8](https://learn.microsoft.com/en-us/dotnet/architecture/porting-existing-aspnet-apps/summary), which has considerable perf improvements compared to [.NET 7](https://devblogs.microsoft.com/dotnet/performance_improvements_in_net_7/), Stephen Toub's .NET 8 perf blog is coming soon. Dropping .NET 452 allowed IdentityModel to be fully Ahead of Time (AOT) compatible.
 
 #### Sync over Async
