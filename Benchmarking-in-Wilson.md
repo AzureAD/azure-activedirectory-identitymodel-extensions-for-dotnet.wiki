@@ -33,11 +33,11 @@ Please read the [Crank documentation](https://github.com/dotnet/crank/tree/main/
 #### Examples
 
 ```Shell
-crank --config .\identitymodel.benchmarks.yaml --scenario ValidateTokenAsyncTests --profile windows --json C:\temp\results0.json
+crank --config .\identitymodel.benchmarks.yml --scenario ValidateToken --profile windows --json C:\temp\results0.json
 ```
 
 ```Shell
-crank --config .\identitymodel.benchmarks.yaml --scenario CreateTokenTests --profile windows --json C:\temp\results1.json
+crank --config .\identitymodel.benchmarks.yml --scenario CreateToken --profile windows --json C:\temp\results1.json
 ```
 
 Additionally, configurations exist for pre-defined scenarios. In particular, `NoMvcAuth` helps measure the _overall_ performance of IdentityModel. They can be harnessed by passing a link to the `config` argument.
