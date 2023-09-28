@@ -1,6 +1,16 @@
 # IdentityModel 7x
 
-Introducing IdentityModel 7.x: A more performant & AOT compatible auth library
+## Reminder
+All the IdentityModel libraries must have the same version 7.0.0 in your project and including the recursive dependencies.
+
+```shell
+dotnet restore yourProject.csproj
+dotnet list yourProject.csproj package  --include-transitive
+```
+
+to see the list of all packages dependencies.
+
+## Introducing IdentityModel 7.x: A more performant & AOT compatible auth library
 
 We are excited to announce the release of IdentityModel 7.0.0, a major update to our popular .NET auth validation library. This new version introduces several improvements related to serialization and consistency in the API, which will provide a better user experience for developers, as well as full AOT compatibility on .NET, and huge perf improvements compared to 6x.
 
