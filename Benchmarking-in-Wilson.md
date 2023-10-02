@@ -13,7 +13,7 @@ There are multiple ways to run the tests.
 
 Non-CLI:
 
-- Build Microsoft.Client.Test.Performance in `Release` mode.
+- Build Microsoft.IdentityModel.Benchmarks in `Release` mode.
 - Navigate to `{project directory}/bin/Release/{framework directory}/` and run the project executable.
 - The results will be printed to the terminal.
 
