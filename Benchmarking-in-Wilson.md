@@ -30,14 +30,18 @@ The test project can be run multiple times using the methods above and then the 
 
 Please read the [Crank documentation](https://github.com/dotnet/crank/tree/main/docs) before getting started. Within the `Microsoft.IdentityModel.Benchmarks` project are `.yml` configuration files that help to connect the benchmarking apps to Crank commands, as well as test pull requests for performance changes. Because Crank runs the benchmarks on a remote machine with specific hardware, there is very little variability between test runs. Go to the [Crank command-line reference](https://github.com/dotnet/crank/blob/main/src/Microsoft.Crank.Controller/README.md) and/or the [Crank Pull Request Bot reference](https://github.com/dotnet/crank/tree/main/src/Microsoft.Crank.PullRequestBot) for help.
 
+> To run these tests on machines in the ASP.NET lab, a connection to the Microsoft VPN is required. Otherwise, follow the Crank documentation to run them locally.
+
+> Currently, it is necessary to specify the runtime, SDK, and ASP.NET Core versions as well as an environment variable to run in .Net 8. An example is provided below with those options specified. 
+
 #### Examples
 
 ```Shell
-crank --config .\identitymodel.benchmarks.yml --scenario ValidateToken --profile windows --json C:\temp\results0.json
+crank --config .\identitymodel.benchmarks.yml --application.framework net6.0 --scenario CreateJWE --profile aspnet-perf-win --application.sdkVersion 8.0.100-rc.1.23463.5 --application.aspNetCoreVersion 8.0.0-rc.1.23421.29 --application.runtimeVersion 8.0.0-rc.1.23419.4 --application.buildArguments  --json C:\temp\results0.json
 ```
 
 ```Shell
-crank --config .\identitymodel.benchmarks.yml --scenario CreateToken --profile windows --json C:\temp\results1.json
+crank --config .\identitymodel.benchmarks.yml --application.framework net8.0 --scenario ValidateJWE --profile aspnet-perf-win --application.sdkVersion 8.0.100-rc.1.23463.5 --application.aspNetCoreVersion 8.0.0-rc.1.23421.29 --application.runtimeVersion 8.0.0-rc.1.23419.4 --application.buildArguments /p:TargetNet8=True --json C:\temp\results1.json
 ```
 
 Additionally, configurations exist for pre-defined scenarios. In particular, `NoMvcAuth` helps measure the _overall_ performance of IdentityModel. They can be harnessed by passing a link to the `config` argument.
