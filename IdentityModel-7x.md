@@ -18,6 +18,10 @@ We are excited to announce the release of IdentityModel 7.0.0, a major update to
 
 Working closely with Stephen Toub and the .NET perf army, we were able to make considerable perf improvements for IdentityModel 7, building on RSA crypto improvements already in .NET8.
 
+### Comparison between JsonWebToken (new) on .NET 8 and JwtSecurityToken (legacy) on .NET 472
+<img src="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/assets/19942418/42e6b956-bf8b-4397-826c-6941dd8b310c" width="900"/>
+
+
 #### Initial perf assessments with .NET7 _and_ System.IdentityModel.Tokens.JWT 6.31.0 compared to .NET8 _and_ IdentityModel 7.0.0 using `JsonWebTokenHandler`
 
 CPU|1 token|10 tokens|100 tokens|1000 tokens|10000 tokens
