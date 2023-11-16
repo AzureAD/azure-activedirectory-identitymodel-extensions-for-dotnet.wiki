@@ -80,6 +80,10 @@ IdentityModel no longer supports [.NET framework 4.5.2](https://devblogs.microso
 
 - `JwtPayload.Exp`, `.Iat`, `.Nbf` was returning values as `int` which does not handle dates after Tue, 19 Jan 2038 03:14:07 GMT. These are marked as obsolete and new methods return a long instead, please use `public long? Expiration` and `public long? NotBefore` instead. See issue [#2266](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/issues/2266) for details.
 
+#### Fixed Loose 'Sub' Claim Parsing
+
+- `JwtPayload.Sub`, was strictly enforced as a `String` per [Jwt specifications](https://www.rfc-editor.org/rfc/rfc7519#section-4.1.2:~:text=4.1.2.%20%20%22sub%22%20(Subject)%20Claim%0A%0A%20%20%20The,of%20this%20claim%20is%20OPTIONAL.). However, in order to accommodate a subset of customer who are setting the `sub` claim as a `Number`, we've made changes to enable `sub` claim to be set as a `Number` or `String`. Lastly, it was also discovered that, we used to allow 'sub' claim to be an `Array` which, will no longer be allowed moving forward. See issue [#2398](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/pull/2398) for details.
+
 ## Thank you to the community and our partners
 
 Bringing you a more performant IdentityModel with full AOT compatibility in .NET 8 has been a team effort on many fronts. 
