@@ -41,6 +41,8 @@
                 href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/SecurityTokenInvalidSignatureException:-IDX10511">SecurityTokenInvalidSignatureException
                 - IDX10511</a>
         </li>
+        <li><a href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/IDX10720">IDX10720</a>
+        </li>
 </details>
 <details>
     <summary>Frequently Asked Questions</summary>
