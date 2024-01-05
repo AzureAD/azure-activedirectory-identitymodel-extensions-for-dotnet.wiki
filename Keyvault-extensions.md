@@ -45,3 +45,6 @@ var result = provider.Verify(data, signature);
 ```
 
 You can also use the Sign and Verify methods of the KeyVaultSignatureProvider class to produce and verify signatures over byte arrays using Azure Key Vault.
+
+Note:
+These classes remain low level. If you want to use KeyVault to decrypt JWE in a web API, use Microosft.Identity.Web
