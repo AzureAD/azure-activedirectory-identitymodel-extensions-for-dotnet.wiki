@@ -28,6 +28,7 @@
                 href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/Caching-in-Microsoft.IdentityModel">Caching in Microsoft.IdentityModel</a></li>
         <li><a
                 href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/Resilience-on-metadata-refresh">Resiliency on metadata refresh</a></li>
+   <li><a href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/Keyvault-extensions">Use KeyVault extensions</a></li>
     </ul>
 </details>
 <details>
