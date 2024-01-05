@@ -10,16 +10,14 @@ To use KeyVaultSecurityKey, you need to create an instance of it with a key iden
 
 ```csharp
 // Create a KeyVaultSecurityKey from a key identifier
-var key = new KeyVaultSecurityKey(keyIdentifier);
-
-// Optionally, provide an authentication callback delegate that retrieves an access token for the KeyVault
-key.Callback = async (authority, resource, scope) =>
+string keyIdentifier = "https://mykeyvault.vault.azure.net/keys/mykey/01234567890123456789012345678901";
+var key = new KeyVaultSecurityKey(keyIdentifier, async (authority, resource, scope) =>
 {
-    // Use your preferred authentication method to get an access token
-    var credential = new DefaultAzureCredential();
-    var token = await credential.GetTokenAsync(new TokenRequestContext(new[] { resource + "/.default" }));
-    return token.Token;
-};
+  // Use your preferred authentication method to get an access token
+  var credential = new DefaultAzureCredential();
+  var token = await credential.GetTokenAsync(new TokenRequestContext(new[] { resource + "/.default" }));
+  return token.Token;
+});
 ```
 
 You can use the KeyVaultSecurityKey as a SecurityKey for signing and verifying operations using the KeyVaultSignatureProvider class decribed below.
@@ -29,22 +27,50 @@ You can use the KeyVaultSecurityKey as a SecurityKey for signing and verifying o
 
 To use KeyVaultSignatureProvider, you need to create an instance of it with a `SecurityKey`, a signature algorithm, and a boolean indicating whether it will create signatures or not. For example:
 
-```csharp
-// Create a KeyVaultSecurityKey from a key identifier
-var key = new KeyVaultSecurityKey(keyIdentifier);
-
-// Create a KeyVaultSignatureProvider with the key, the algorithm, and the flag
-var provider = new KeyVaultSignatureProvider(key, SecurityAlgorithms.RsaSha256, true);
-
-// Sign some data using the provider
-var data = Encoding.UTF8.GetBytes("Hello, world!");
-var signature = provider.Sign(data);
-
-// Verify the signature using the provider
-var result = provider.Verify(data, signature);
+```sh
+dotnet add package Microsoft.IdentityModel.KeyVaultExtensions;
+dotnet add package Azure.Identity;
 ```
 
-You can also use the Sign and Verify methods of the KeyVaultSignatureProvider class to produce and verify signatures over byte arrays using Azure Key Vault.
+```csharp
+using Azure.Core;
+using Azure.Identity;
+using Microsoft.IdentityModel.KeyVaultExtensions;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
+
+namespace KeyVaultExtensionE2E
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            // Create a KeyVaultSecurityKey from a key identifier
+            string keyIdentifier = "https://mykeyvault.vault.azure.net/keys/mykey/01234567890123456789012345678901";
+            var key = new KeyVaultSecurityKey(keyIdentifier, async (authority, resource, scope) =>
+            {
+                // Use your preferred authentication method to get an access token
+                var credential = new DefaultAzureCredential();
+                var token = await credential.GetTokenAsync(new TokenRequestContext(new[] { resource + "/.default" }));
+                return token.Token;
+            });
+
+            // Create a KeyVaultSignatureProvider with the key, the algorithm, and the flag
+            var provider = new KeyVaultSignatureProvider(key, SecurityAlgorithms.RsaSha256, true);
+
+            // Sign some data using the provider
+            var data = Encoding.UTF8.GetBytes("Hello, world!");
+            var signature = provider.Sign(data);
+
+            // Verify the signature using the provider
+            var result = provider.Verify(data, signature);
+        }
+    }
+}
+
+```
+
+You can use the Sign and Verify methods of the KeyVaultSignatureProvider class to produce and verify signatures over byte arrays using Azure Key Vault.
 
 Note:
-These classes remain low level. If you want to use KeyVault to decrypt JWE in a web API, use Microosft.Identity.Web
+These classes remain low level. If you want to use KeyVault to decrypt JWE in a web API, use Microosft.Identity.Web which let you specify the decrypt certificates using the configuration.
