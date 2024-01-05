@@ -28,8 +28,8 @@ You can use the KeyVaultSecurityKey as a SecurityKey for signing and verifying o
 To use KeyVaultSignatureProvider, you need to create an instance of it with a `SecurityKey`, a signature algorithm, and a boolean indicating whether it will create signatures or not. For example:
 
 ```sh
-dotnet add package Microsoft.IdentityModel.KeyVaultExtensions;
-dotnet add package Azure.Identity;
+dotnet add package Microsoft.IdentityModel.KeyVaultExtensions
+dotnet add package Azure.Identity
 ```
 
 ```csharp
