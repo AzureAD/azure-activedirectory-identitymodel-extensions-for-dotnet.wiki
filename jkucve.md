@@ -1,6 +1,6 @@
 # Impact
 ## What kind of vulnerability is it? Who is impacted?
-This is related to CVE [](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/security/advisories/GHSA-rv9j-c866-gp5h).
+This is related to CVE [Remote code execution vulnerability in Microsoft.IdentityModel.Protocols.SignedHttpRequest](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/security/advisories/GHSA-rv9j-c866-gp5h).
 
 Anyone leveraging the `SignedHttpRequestProtocol` or the `SignedHttpRequestValidator` classes, released in Microsoft.IdentityModel.Protocols.SignedHttpRequest is vulnerable. Microsoft.IdentityModel trusts the `jku` claim by default for the `SignedHttpRequestProtocol`. This raises the possibility to make any remote or local `HTTP GET` request.
 ## Workaround for teams who require this insecure pattern
