@@ -1,7 +1,7 @@
-#Impact
-##What kind of vulnerability is it? Who is impacted?
+# Impact
+## What kind of vulnerability is it? Who is impacted?
 Anyone leveraging the `SignedHttpRequestProtocol` or the `SignedHttpRequestValidator` classes, released in Microsoft.IdentityModel.Protocols.SignedHttpRequest is vulnerable. Microsoft.IdentityModel trusts the `jku` claim by default for the `SignedHttpRequestProtocol`. This raises the possibility to make any remote or local `HTTP GET` request.
-##Workaround for teams who require this insecure pattern
+## Workaround for teams who require this insecure pattern
 Without upgrading you can disable or filter outbound `http` requests at the firewall.
 After upgrading if your service requires the use of the `jku` claim the only potentially safe way to do this is to limit the domains which you trust.
 Microsoft.IdentityModel.Protocols.SignedHttpRequest's `SignedHttpRequestValidationParameters` now exposes two new properties:
