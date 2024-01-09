@@ -82,7 +82,7 @@
                 href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/zipcve">JWE deflation vulnerability (Jan 2024)</a>
         </li>
         <li><a
-                href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/jkucve">Signed Http compression vulnerability (Jan 2024)</a>
+                href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/jkucve">Signed Http JKU vulnerability (Jan 2024)</a>
         </li>
 
     <ul>
