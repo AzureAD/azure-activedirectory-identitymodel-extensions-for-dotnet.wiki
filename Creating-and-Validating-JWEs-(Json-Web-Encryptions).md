@@ -35,7 +35,7 @@ var tokenValidationParameters = new TokenValidationParameters
     TokenDecryptionKey = KeyingMaterial.RsaSecurityKey_2048,
     IssuerSigningKey = Default.SymmetricSigningKey256,
     ValidAudience = "http://Default.Audience.com",
-    ValidIssuer = "http://Default.Issuer.com";,
+    ValidIssuer = "http://Default.Issuer.com",
 };
 var tokenValidationResult = jsonWebTokenHandler.ValidateToken(jwe, tokenValidationParameters);
 ```
