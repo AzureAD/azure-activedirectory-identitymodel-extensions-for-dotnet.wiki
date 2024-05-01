@@ -44,6 +44,8 @@
         </li>
         <li><a href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/IDX10720">IDX10720</a>
         </li>
+        <li><a href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/IDX10625">IDX10625</a>
+        </li>
 </details>
 <details>
     <summary>Frequently Asked Questions</summary>
@@ -92,5 +94,8 @@
     <ul>
         <li><a
                 href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/IdentityModel-7x">IdentityModel 7x.</a>
+        </li>
+        <li><a
+                href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/App-Context-Switches-in-IdentityModel-7x">App Context Switches in IdentityModel 7x.</a>
         </li>
 </details>
