@@ -12,4 +12,4 @@ See [IDX10720](https://github.com/AzureAD/azure-activedirectory-identitymodel-ex
 
 Before April 2024, Identity Model did not validate authentication tag length. This allowed for issues like [#2201](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/issues/2201) or [#1641](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/issues/1641), where one could append characters to the end of a token and still validate the token. While this was not a security issue, it was technically more correct to ensure that the authentication tag length is as expected based on the given algorithm. 
 
-See [IDX10720](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/IDX10720) for more details.
+See [IDX10625](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/IDX10625) for more details.
