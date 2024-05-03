@@ -87,7 +87,7 @@
                 href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/jkucve">Signed Http JKU vulnerability (Jan 2024)</a>
         </li>
         <li><a
-                href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/App-Context-Switches-in-IdentityModel-7x">App Context Switches in IdentityModel 7x.</a>
+                href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/App-Context-Switches-in-IdentityModel">App Context Switches in IdentityModel</a>
         </li>
     <ul>
 </details>
