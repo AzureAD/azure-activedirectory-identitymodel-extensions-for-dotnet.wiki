@@ -9,7 +9,7 @@ dotnet list yourProject.csproj package  --include-transitive
 to see the list of all packages dependencies.
 
 ## Introducing IdentityModel 8.x
-We are excited to announce the release of IdentityModel 7.0.0, a major update to our popular .NET auth validation library.
+We are excited to announce the release of IdentityModel 8.0.0, a major update to our popular .NET auth validation library.
 
 # Migrating to IdentityModel 8.x (work in progress)
 
