@@ -12,4 +12,4 @@ to see the list of all packages dependencies.
 We are excited to announce the release of IdentityModel 7.0.0, a major update to our popular .NET auth validation library.
 
 ## Breaking changes
-AppContext.SetSwitch which were included in IdentityModel 7x, have been removed and are the default in IdentityModel 8x. The result is a more performant IdentityModel by default. See https://aka.ms/IdentityModel/SkipAuthenticationTagLengthValidation
+AppContext.SetSwitch which were included in IdentityModel 7x, have been removed and are the default in IdentityModel 8x. The result is a more performant IdentityModel by default. See https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/App-Context-Switches-in-IdentityModel
