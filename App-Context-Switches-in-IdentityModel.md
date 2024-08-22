@@ -1,4 +1,6 @@
-Microsoft.IdentityModel uses [App Context switches](https://learn.microsoft.com/dotnet/api/system.appcontext.setswitch?view=net-8.0#remarks) to allow users to opt-in or opt-out of certain library features. The currently applicable switches are located in [AppContextSwitches](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/src/Microsoft.IdentityModel.Tokens/AppContextSwitches.cs) class. Some switches may be removed in the following major version and the related behaviors set as default. To set a switch, you can call `AppContext.SetSwitch("Switch.Name", true);`. 
+Microsoft.IdentityModel uses App Context switches to allow users to opt-in or opt-out of certain library behaviors. The currently applicable switches are located in [AppContextSwitches](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/src/Microsoft.IdentityModel.Tokens/AppContextSwitches.cs) class. The values of the switches are cached for the process lifetime upon first use to improve performance. It's not expected for the switch to be changed while the process is running unlike normal config. To set a switch, you can call `AppContext.SetSwitch("Switch.Name", true);`. See the official [App Context switches](https://learn.microsoft.com/dotnet/api/system.appcontext.setswitch?view=net-8.0#remarks) documentation for more.
+
+Some switches may be removed in the following major version and the related behaviors set as default.
 
 # Identity Model 8x
 
