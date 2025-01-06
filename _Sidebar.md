@@ -30,7 +30,7 @@
                 href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/Resilience-on-metadata-refresh">Resiliency on metadata refresh</a></li>
    <li><a href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/Keyvault-extensions">Use KeyVault extensions</a></li>
 
-   <li><a href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/signing-key-rollover">Signing key roll over</a><li>
+   <li><a href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/signing-key-rollover">Signing key roll over</a></li>
     </ul>
 </details>
 <details>
