@@ -19,7 +19,13 @@ Starting with version [8.0.0](https://github.com/AzureAD/azure-activedirectory-i
 Starting with version [7.6.1](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/releases/tag/7.6.1), when parsing a token, the library doesn't try to convert to `DateTime` any claims that are known to not be `DateTime`.
 
 ## UseRfcDefinitionOfEpkAndKid
+
 Enabling this switch improves the library's conformance to RFC 7518 with regards to how the header values for `kid` and `epk` are set in ECDH key wrap scenarios. The previous behavior erroneously used key ID of <see cref="EncryptingCredentials.Key"/> as the `kid` parameter, and did not automatically set `epk` as the spec defines. This switch enables the intended behavior where <see cref="EncryptingCredentials.KeyExchangePublicKey"/> is used for `kid` and the public portion of <see cref="EncryptingCredentials.Key"/> is used for `epk`.
+
+## Switch.Microsoft.IdentityModel.UpdateConfigAsBlocking
+
+Starting with version 8.4.0. Enabling this switch will make the ConfigurationManager revert to the behavior in versions 8.0.1.
+This behavior is that updates to configuration block other calls to GetConfigurationAsync. If the switch is not set, updates to configuration happen on a background task.
 
 # Identity Model 7x
 
