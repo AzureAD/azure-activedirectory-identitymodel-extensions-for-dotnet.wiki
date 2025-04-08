@@ -24,7 +24,7 @@ Enabling this switch improves the library's conformance to RFC 7518 with regards
 
 ## DoNotScrubExceptions
 
-Version [8.7.1](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/releases/tag/8.7.1) updates some log and error messages (IDX10214, IDX10215) by cleaning up some data related to audience validation. If that extra information is needed for temporary debugging purposes, the current behavior can be reverted by using this switch.
+Version [8.8.0](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/releases/tag/8.8.0) updates some log and error messages (IDX10214, IDX10215) by cleaning up some data related to audience validation. If that extra information is needed for temporary debugging purposes, the current behavior can be reverted by using this switch.
 
 # Identity Model 7x
 
