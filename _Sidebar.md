@@ -79,6 +79,7 @@
 <details>
     <summary>Known Issues and Workarounds</summary>
     <ul>
+<li><a href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/Critical-issues-affecting-version-7.0.0‐7.4.0">Critical issues affecting version 7.0.0-7.4.0</a></li>
         <li><a
                 href="https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki/DateTimeOffset.UtcNow.DateTime.Kind-==-DateTimeKind.Unspecified">DateTimeOffset.UtcNow.DateTime results in local time.</a>
         </li>
