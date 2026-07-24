@@ -132,6 +132,26 @@ Validation Delegate | Exception Behavior
 `TokenReplayValidator` | A `SecurityTokenReplayDetectedException` is thrown if the delegate returns false.
 `TypeValidator` | **No exception is thrown by default**, the delegate is responsible for returning the actual token type.  A `SecurityTokenInvalidTypeException` should be thrown by the delegate in the failure case.
 
+## What "ALL validation" means: the built-in options a delegate replaces
+
+Because a delegate fully **replaces** the library's built-in check for that property, the `TokenValidationParameters` options that only feed the built-in check are **no longer consulted** once the delegate is set. The library reads them only inside the default validator it just bypassed, so it does not (and cannot) apply them for you - the delegate receives the raw values via its `TokenValidationParameters` argument and must honor any of them it still wants.
+
+This is easy to miss for options that look like they configure "how audiences/issuers are compared" rather than "whether a delegate runs." For example, setting `AudienceValidator` **silently disables** `IgnoreTrailingSlashWhenValidatingAudience`: the delegate does an exact match unless it re-implements that relaxation itself.
+
+The table below calls out, per delegate, the built-in options that stop taking effect:
+
+Validation Delegate | `TokenValidationParameters` options that no longer take effect
+--------- | ---------
+`AudienceValidator` | `ValidAudience`, `ValidAudiences`, `IgnoreTrailingSlashWhenValidatingAudience`. (The token's audiences and the configured `ValidAudience`/`ValidAudiences` are still passed to the delegate, but the built-in matching does not run.)
+`IssuerValidator` / `IssuerValidatorUsingConfiguration` / `IssuerValidatorAsync` | `ValidIssuer`, `ValidIssuers`, and the issuer(s) discovered from `ConfigurationManager` / the OIDC metadata document.
+`IssuerSigningKeyValidator` / `IssuerSigningKeyValidatorUsingConfiguration` | `ValidateIssuerSigningKey`, `RequireSignedTokens`, and the built-in signing-key/certificate lifetime check (which applies `ClockSkew`).
+`LifetimeValidator` | `RequireExpirationTime`, `ClockSkew`, and the default `notBefore`/`expires` comparison.
+`TokenReplayValidator` | `TokenReplayCache` (the built-in cache-based replay detection is not invoked).
+`TypeValidator` | `ValidTypes` (the built-in `typ`-header check is not invoked).
+`AlgorithmValidator` | `ValidAlgorithms` (the built-in allowed-algorithm check is not invoked).
+
+> The token's own values and the configured `Valid*` collections are still handed to the delegate through its `TokenValidationParameters` argument, so a delegate can choose to reproduce any of the behaviors above. The point is that the library will not do it automatically — that is what "responsible for ALL validation" means.
+
 ## DX10205 Issuer validation failed
 
 If you received this error message 
