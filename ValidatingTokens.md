@@ -142,7 +142,7 @@ The table below calls out, per delegate, the built-in options that stop taking e
 
 Validation Delegate | `TokenValidationParameters` options that no longer take effect
 --------- | ---------
-`AudienceValidator` | `ValidAudience`, `ValidAudiences`, `IgnoreTrailingSlashWhenValidatingAudience`. (The token's audiences and the configured `ValidAudience`/`ValidAudiences` are still passed to the delegate, but the built-in matching does not run.)
+`AudienceValidator` | `ValidAudience`, `ValidAudiences`, `IgnoreTrailingSlashWhenValidatingAudience`, `IgnoreCaseWhenValidatingAudience`. (The token's audiences and the configured `ValidAudience`/`ValidAudiences` are still passed to the delegate, but the built-in matching does not run.)
 `IssuerValidator` / `IssuerValidatorUsingConfiguration` / `IssuerValidatorAsync` | `ValidIssuer`, `ValidIssuers`, and the issuer(s) discovered from `ConfigurationManager` / the OIDC metadata document.
 `IssuerSigningKeyValidator` / `IssuerSigningKeyValidatorUsingConfiguration` | `ValidateIssuerSigningKey`, `RequireSignedTokens`, and the built-in signing-key/certificate lifetime check (which applies `ClockSkew`).
 `LifetimeValidator` | `RequireExpirationTime`, `ClockSkew`, and the default `notBefore`/`expires` comparison.
